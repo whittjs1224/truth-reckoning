@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Review: {{ article.title }}{% endblock %}
+{% block content %}
+<p class="small mb-2"><a href="{% url 'news:review_queue' %}">« Review queue</a></p>
+<div class="row g-4">
+    <article class="col-lg-8">
+        <span class="badge text-bg-warning mb-2">Waiting for review</span>
+        <h1 class="headline display-6 mb-2">{{ article.title }}</h1>
+        {% include "news/includes/byline.html" %}
+        <div class="article-text">{{ article.content|linebreaks }}</div>
+    </article>
+    <aside class="col-lg-4">
+        <div class="card side-card"><div class="card-body">
+            <h2 class="h5 headline">Decision</h2>
+            <p class="small">Approving publishes the article, emails
+                <strong>{{ subscriber_count }} subscriber{{ subscriber_count|pluralize }}</strong>
+                of {{ article.author.username }}{% if article.publisher %} or {{ article.publisher.name }}{% endif %},
+                and logs it at <code>/api/approved/</code>.</p>
+            <form method="post" action="{% url 'news:approve' article.pk %}" class="mb-2"
+                  onsubmit="this.querySelector('button').disabled = true;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary w-100">✓ Approve and publish</button>
+            </form>
+            <a class="btn btn-outline-secondary w-100 mb-2" href="{% url 'news:article_update' article.pk %}">Edit before approving</a>
+            <a class="btn btn-outline-danger w-100" href="{% url 'news:article_delete' article.pk %}">Delete</a>
+        </div></div>
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+{% block content %}
+<h1 class="headline h2 mb-1">Waiting for review</h1>
+<p class="text-muted mb-4">Articles for the publications you edit, plus independent articles. Oldest first.</p>
+{% if articles %}
+<div class="table-responsive">
+    <table class="table align-middle bg-white">
+        <thead><tr><th>Title</th><th>Journalist</th><th>Publication</th><th>Submitted</th><th></th></tr></thead>
+        <tbody>
+        {% for article in articles %}
+            <tr>
+                <td>{{ article.title }}</td>
+                <td>{{ article.author.username }}</td>
+                <td>{{ article.publisher.name|default:"Independent" }}</td>
+                <td class="text-nowrap">{{ article.created_at|date:"j M Y" }}</td>
+                <td class="text-end"><a class="btn btn-sm btn-primary" href="{% url 'news:review' article.pk %}">Review</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <div class="card card-body text-center"><p class="mb-0">Nothing to review. Every article in your care has been dealt with.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{# One article in a list: headline, byline with links, opening words. #}
+<article class="card article-card mb-3{% if lead %} lead-story{% endif %}">
+    <div class="card-body">
+        <h2 class="headline {% if lead %}h3{% else %}h5{% endif %} mb-1">
+            <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+        </h2>
+        {% include "news/includes/byline.html" %}
+        <p class="mb-0 text-body-secondary">{{ article.content|truncatewords:40 }}</p>
+    </div>
+</article>

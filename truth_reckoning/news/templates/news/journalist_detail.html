@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ journalist.username }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+    <h1 class="headline h2 mb-0">{{ journalist.get_full_name|default:journalist.username }}</h1>
+    {% if user.is_authenticated and user.is_reader %}
+        {% url 'news:toggle_journalist' journalist.pk as follow_url %}
+        {% include "news/includes/follow_button.html" with url=follow_url name="" %}
+    {% endif %}
+</div>
+<p class="text-muted">Journalist ·
+    {% for publication in publications %}<a href="{{ publication.get_absolute_url }}">{{ publication.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}Independent{% endfor %}</p>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h2 class="h4 headline mb-3">Articles</h2>
+        {% for article in page_obj %}
+            {% include "news/includes/article_card.html" %}
+        {% empty %}
+            <p class="text-muted">No published articles yet.</p>
+        {% endfor %}
+        {% include "news/includes/pagination.html" %}
+    </div>
+    <aside class="col-lg-4">
+        <div class="card side-card"><div class="card-body">
+            <h2 class="h6 headline">Newsletters</h2>
+            <ul class="list-unstyled mb-0">
+                {% for newsletter in newsletters %}<li><a href="{{ newsletter.get_absolute_url }}">{{ newsletter.title }}</a></li>
+                {% empty %}<li class="text-muted small">None yet.</li>{% endfor %}
+            </ul>
+        </div></div>
+    </aside>
+</div>
+{% endblock %}

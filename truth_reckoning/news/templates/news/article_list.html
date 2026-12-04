@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Latest news{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <form method="get" class="d-flex gap-2 mb-4" role="search">
+            <label for="search" class="visually-hidden">Search headlines</label>
+            <input id="search" type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search headlines…">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        {% if query %}<p class="text-muted">Headlines matching “{{ query }}” · <a href="{% url 'news:home' %}">clear</a></p>{% endif %}
+        {% for article in page_obj %}
+            {% if forloop.first and page_obj.number == 1 and not query %}
+                {% include "news/includes/article_card.html" with lead=True %}
+            {% else %}
+                {% include "news/includes/article_card.html" %}
+            {% endif %}
+        {% empty %}
+            <p class="text-muted">No published articles {% if query %}match that search{% else %}yet{% endif %}.</p>
+        {% endfor %}
+        {% include "news/includes/pagination.html" %}
+    </div>
+    <aside class="col-lg-4">
+        <div class="card side-card mb-3"><div class="card-body">
+            <h2 class="h6 headline">Publications</h2>
+            <ul class="list-unstyled mb-2">
+                {% for publisher in publishers %}<li><a href="{{ publisher.get_absolute_url }}">{{ publisher.name }}</a></li>
+                {% empty %}<li class="text-muted small">None yet.</li>{% endfor %}
+            </ul>
+            <a class="small" href="{% url 'news:publisher_list' %}">All publications »</a>
+        </div></div>
+        <div class="card side-card"><div class="card-body">
+            <h2 class="h6 headline">Latest newsletters</h2>
+            <ul class="list-unstyled mb-2">
+                {% for newsletter in newsletters %}<li><a href="{{ newsletter.get_absolute_url }}">{{ newsletter.title }}</a> <span class="small text-muted">– {{ newsletter.author.username }}</span></li>
+                {% empty %}<li class="text-muted small">None yet.</li>{% endfor %}
+            </ul>
+            <a class="small" href="{% url 'news:newsletter_list' %}">All newsletters »</a>
+        </div></div>
+    </aside>
+</div>
+{% endblock %}

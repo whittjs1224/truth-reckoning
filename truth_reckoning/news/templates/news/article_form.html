@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="headline h3 mb-3">{{ title }}</h1>
+            {% if was_approved and user == article.author %}
+                <div class="alert alert-warning">This article is published. Saving your changes sends it back to the editors for review, and it will be hidden until it is approved again.</div>
+            {% endif %}
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+                {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+                {% if user.is_journalist %}<p class="small text-muted">An editor will check your article before it is published.</p>{% endif %}
+                <button type="submit" class="btn btn-primary">{% if user.is_journalist %}Submit for review{% else %}Save article{% endif %}</button>
+                <a class="btn btn-outline-secondary" href="{% if article %}{{ article.get_absolute_url }}{% else %}{% url 'news:dashboard' %}{% endif %}">Cancel</a>
+            </form>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ kind }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card shadow-sm"><div class="card-body p-4 text-center">
+            <h1 class="h4 headline mb-3">Delete {{ kind }} “{{ object }}”?</h1>
+            <p class="text-muted small">This can't be undone.</p>
+            {# Only a POST deletes anything: opening this page changes nothing #}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, delete</button>
+                <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Cancel</a>
+            </form>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% autoescape off %}Hi {{ reader.username }},
+
+A new article from a source you follow has just been published:
+
+{{ article.title|upper }}
+By {{ article.author.username }} · {{ article.publisher.name|default:"Independent" }}
+
+{{ article.content|truncatewords:60 }}
+
+Read the full article:
+{{ site_url }}{{ article.get_absolute_url }}
+
+You're receiving this because you follow {{ article.author.username }}{% if article.publisher %} or {{ article.publisher.name }}{% endif %}
+on Truth Reckoning. Manage what you follow:
+{{ site_url }}/subscriptions/
+{% endautoescape %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ newsletter.title }}{% endblock %}
+{% block content %}
+<p class="small text-muted mb-1"><a href="{% url 'news:newsletter_list' %}">Newsletters</a> › {{ newsletter.title }}</p>
+<h1 class="headline h2 mb-1">{{ newsletter.title }}</h1>
+<p class="byline">By <a href="{% url 'news:journalist_detail' newsletter.author.pk %}">{{ newsletter.author.username }}</a> · {{ newsletter.created_at|date:"j F Y" }}</p>
+{% if can_edit %}
+    <div class="d-flex gap-2 mb-3">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'news:newsletter_update' newsletter.pk %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'news:newsletter_delete' newsletter.pk %}">Delete</a>
+    </div>
+{% endif %}
+<div class="article-text mb-4">{{ newsletter.description|linebreaks }}</div>
+<h2 class="h4 headline mb-3">In this newsletter</h2>
+{% for article in articles %}
+    {% include "news/includes/article_card.html" %}
+{% empty %}
+    <p class="text-muted">This newsletter has no published articles.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="h3 headline mb-3">Create an account</h1>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+                <fieldset class="mb-3">
+                    <legend class="form-label fs-6 fw-semibold">{{ form.role.label }}</legend>
+                    {% for choice in form.role %}
+                        <div class="form-check">
+                            {{ choice.tag }}
+                            <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                    {% for error in form.role.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    <div class="form-text">Editors are appointed by the site's administrator.</div>
+                </fieldset>
+                {% include "includes/form_field.html" with field=form.username %}
+                {% include "includes/form_field.html" with field=form.email %}
+                {% include "includes/form_field.html" with field=form.password1 %}
+                {% include "includes/form_field.html" with field=form.password2 %}
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+            <p class="text-center mt-3 mb-0 small">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

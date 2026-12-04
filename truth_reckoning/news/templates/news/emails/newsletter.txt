@@ -1,0 +1,19 @@
+{% autoescape off %}Hi {{ reader.username }},
+
+{{ newsletter.author.username }} has sent you a newsletter:
+
+{{ newsletter.title|upper }}
+
+{{ newsletter.description }}
+
+In this newsletter:
+{% for article in articles %}
+- {{ article.title }}
+  {{ site_url }}{{ article.get_absolute_url }}
+{% empty %}
+(No articles yet.)
+{% endfor %}
+You're receiving this because you follow {{ newsletter.author.username }}
+on Truth Reckoning. To stop, unfollow them on your Subscriptions page:
+{{ site_url }}/subscriptions/
+{% endautoescape %}

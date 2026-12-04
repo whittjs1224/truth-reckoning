@@ -1,0 +1,109 @@
+/* Truth Reckoning styles. Bootstrap does the layout; this file adds the
+   newspaper look from Planning/ui_layout.md. */
+
+:root {
+    --ink: #1b1b1b;
+    --crimson: #9e1b32;
+    --crimson-dark: #7d1527;
+    --paper: #fbfaf7;
+    --bs-link-color: var(--crimson);
+    --bs-link-color-rgb: 158, 27, 50;
+    --bs-link-hover-color: var(--crimson-dark);
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.site-nav {
+    background-color: var(--ink);
+}
+
+.brand,
+.headline,
+.article-text {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--crimson);
+    --bs-btn-border-color: var(--crimson);
+    --bs-btn-hover-bg: var(--crimson-dark);
+    --bs-btn-hover-border-color: var(--crimson-dark);
+    --bs-btn-active-bg: var(--crimson-dark);
+    --bs-btn-disabled-bg: var(--crimson);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--crimson);
+    --bs-btn-border-color: var(--crimson);
+    --bs-btn-hover-bg: var(--crimson);
+    --bs-btn-hover-border-color: var(--crimson);
+}
+
+.headline a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.headline a:hover {
+    color: var(--crimson);
+}
+
+.byline {
+    color: #595959;
+    font-size: 0.875rem;
+}
+
+.article-card {
+    border: none;
+    border-top: 3px solid var(--ink);
+    border-radius: 0;
+    background: #fff;
+}
+
+.lead-story {
+    border-top-width: 6px;
+}
+
+.article-body {
+    max-width: 46rem;
+}
+
+.article-text {
+    font-size: 1.125rem;
+    line-height: 1.75;
+}
+
+.site-footer {
+    border-top: 1px solid #ddd;
+    color: #595959;
+}
+
+.side-card {
+    border: none;
+    border-top: 3px solid var(--crimson);
+    border-radius: 0;
+}
+
+.byline a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.article-checklist {
+    max-height: 18rem;
+    overflow-y: auto;
+}

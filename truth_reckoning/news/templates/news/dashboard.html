@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="headline h2 mb-0">My articles</h1>
+    <a class="btn btn-primary" href="{% url 'news:article_create' %}">+ New article</a>
+</div>
+{% if articles %}
+<div class="table-responsive mb-5">
+    <table class="table align-middle bg-white">
+        <thead><tr><th>Title</th><th>Publication</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+        <tbody>
+        {% for article in articles %}
+            <tr>
+                <td><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></td>
+                <td>{{ article.publisher.name|default:"Independent" }}</td>
+                <td>{% if article.approved %}<span class="badge text-bg-success">Approved</span>{% else %}<span class="badge text-bg-warning">Waiting for review</span>{% endif %}</td>
+                <td class="text-nowrap">{{ article.updated_at|date:"j M Y" }}</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'news:article_update' article.pk %}">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'news:article_delete' article.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="text-muted mb-5">You haven't written any articles yet.</p>
+{% endif %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="headline h3 mb-0">My newsletters</h2>
+    <a class="btn btn-primary" href="{% url 'news:newsletter_create' %}">+ New newsletter</a>
+</div>
+{% if newsletters %}
+<div class="table-responsive">
+    <table class="table align-middle bg-white">
+        <thead><tr><th>Title</th><th>Articles</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+        {% for newsletter in newsletters %}
+            <tr>
+                <td><a href="{{ newsletter.get_absolute_url }}">{{ newsletter.title }}</a></td>
+                <td>{{ newsletter.articles.all|length }}</td>
+                <td class="text-nowrap">{{ newsletter.created_at|date:"j M Y" }}</td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'news:newsletter_update' newsletter.pk %}">Edit</a>
+                    <form method="post" action="{% url 'news:newsletter_send' newsletter.pk %}" class="d-inline"
+                          onsubmit="this.querySelector('button').disabled = true;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Send to subscribers</button>
+                    </form>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'news:newsletter_delete' newsletter.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="text-muted">No newsletters yet. A newsletter collects published articles for your followers.</p>
+{% endif %}
+{% endblock %}

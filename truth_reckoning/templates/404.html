@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="h2 headline">We couldn't find that</h1>
+    <p class="text-muted">The page or article you're looking for doesn't exist, has been removed, or isn't published yet.</p>
+    <a class="btn btn-primary" href="{% url 'news:home' %}">Back to the home page</a>
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{# "By <journalist> · <publication or Independent> · <date>", with links. #}
+<p class="byline mb-2">By <a href="{% url 'news:journalist_detail' article.author.pk %}">{{ article.author.username }}</a>
+    · {% if article.publisher %}<a href="{{ article.publisher.get_absolute_url }}">{{ article.publisher.name }}</a>{% else %}Independent{% endif %}
+    · {{ article.created_at|date:"j M Y" }}</p>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}No access{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="h2 headline">You don't have access to this page</h1>
+    <p class="text-muted">Your account type can't use this page. Check that you're logged in with the right account.</p>
+    <a class="btn btn-primary" href="{% url 'news:home' %}">Back to the home page</a>
+</div>
+{% endblock %}

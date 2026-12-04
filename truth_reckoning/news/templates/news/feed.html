@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My feed{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="headline h2 mb-0">My feed</h1>
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'news:subscriptions' %}">Manage subscriptions</a>
+</div>
+{% for article in page_obj %}
+    {% include "news/includes/article_card.html" %}
+{% empty %}
+    <div class="card card-body text-center">
+        <p class="mb-2">Your feed is empty.</p>
+        <p class="mb-0">Follow <a href="{% url 'news:publisher_list' %}">publications</a> or journalists (from any article) to see their articles here.</p>
+    </div>
+{% endfor %}
+{% include "news/includes/pagination.html" %}
+{% endblock %}

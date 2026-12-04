@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Publications{% endblock %}
+{% block content %}
+<h1 class="headline h2 mb-4">Publications</h1>
+<div class="row g-3">
+    {% for publisher in publishers %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card side-card h-100"><div class="card-body">
+                <h2 class="h5 headline"><a class="stretched-link" href="{{ publisher.get_absolute_url }}">{{ publisher.name }}</a></h2>
+                <p class="small text-muted mb-2">{{ publisher.article_count }} published article{{ publisher.article_count|pluralize }}</p>
+                <p class="mb-0 small">{{ publisher.description|truncatewords:30 }}</p>
+            </div></div>
+        </div>
+    {% empty %}
+        <p class="text-muted">No publications yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

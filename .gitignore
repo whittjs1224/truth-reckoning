@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Secrets: never commit
+.env
+
+# Generated files
+/truth_reckoning/staticfiles/
+logs/
+*.log
+db.sqlite3
+
+# Editor and macOS files
+.vscode/
+.DS_Store

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ publisher.name }}{% endblock %}
+{% block content %}
+<p class="small text-muted mb-1"><a href="{% url 'news:publisher_list' %}">Publications</a> › {{ publisher.name }}</p>
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+    <h1 class="headline h2 mb-0">{{ publisher.name }}</h1>
+    {% if user.is_authenticated and user.is_reader %}
+        {% url 'news:toggle_publisher' publisher.pk as follow_url %}
+        {% include "news/includes/follow_button.html" with url=follow_url name="" %}
+    {% endif %}
+</div>
+{% if publisher.description %}<p class="lead fs-6">{{ publisher.description|linebreaksbr }}</p>{% endif %}
+{% if publisher.website %}<p class="small"><a href="{{ publisher.website }}" rel="noopener" target="_blank">{{ publisher.website }}</a></p>{% endif %}
+{% if journalists %}
+    <p class="small">Journalists:
+        {% for journalist in journalists %}<a href="{% url 'news:journalist_detail' journalist.pk %}">{{ journalist.username }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+<h2 class="h4 headline mt-4 mb-3">Latest articles</h2>
+{% for article in page_obj %}
+    {% include "news/includes/article_card.html" %}
+{% empty %}
+    <p class="text-muted">No published articles yet.</p>
+{% endfor %}
+{% include "news/includes/pagination.html" %}
+{% endblock %}

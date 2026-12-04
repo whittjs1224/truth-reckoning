@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="headline h3 mb-3">{{ title }}</h1>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+                {% include "includes/form_field.html" with field=form.title %}
+                {% include "includes/form_field.html" with field=form.description %}
+                <fieldset class="mb-3">
+                    <legend class="form-label fs-6">Articles</legend>
+                    <div class="article-checklist border rounded p-2 bg-white">
+                        {% for choice in form.articles %}
+                            <div class="form-check">
+                                {{ choice.tag }}
+                                <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted small mb-0">There are no published articles yet.</p>
+                        {% endfor %}
+                    </div>
+                    <div class="form-text">{{ form.articles.help_text }}</div>
+                    {% for error in form.articles.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </fieldset>
+                <button type="submit" class="btn btn-primary">Save newsletter</button>
+                <a class="btn btn-outline-secondary" href="{% if newsletter %}{{ newsletter.get_absolute_url }}{% else %}{% url 'news:dashboard' %}{% endif %}">Cancel</a>
+            </form>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

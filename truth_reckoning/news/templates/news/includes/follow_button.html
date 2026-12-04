@@ -1,0 +1,10 @@
+{# A Follow / Following button (readers only). Needs: url, following, name. #}
+<form method="post" action="{{ url }}" class="d-inline">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if following %}
+        <button type="submit" class="btn btn-sm btn-primary" aria-pressed="true">✓ Following {{ name }}</button>
+    {% else %}
+        <button type="submit" class="btn btn-sm btn-outline-primary" aria-pressed="false">+ Follow {{ name }}</button>
+    {% endif %}
+</form>

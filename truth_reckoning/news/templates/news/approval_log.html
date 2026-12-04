@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Approval log{% endblock %}
+{% block content %}
+<h1 class="headline h2 mb-1">Approval log</h1>
+<p class="text-muted mb-4">Every approval is posted to <code>/api/approved/</code> by the approval signal and recorded here.</p>
+{% if missing %}
+    <div class="alert alert-warning">
+        <strong>Not logged:</strong> these approved articles have no log entry, usually because the POST to /api/approved/ failed (see logs/truth_reckoning.log):
+        <ul class="mb-0">{% for article in missing %}<li><a href="{{ article.get_absolute_url }}">{{ article.title }}</a> (approved {{ article.approved_at|date:"j M Y, g:i a" }})</li>{% endfor %}</ul>
+    </div>
+{% endif %}
+<div class="table-responsive">
+    <table class="table bg-white">
+        <thead><tr><th>Article</th><th>Approved by</th><th>Logged</th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+            <tr>
+                <td>{% if entry.article %}<a href="{{ entry.article.get_absolute_url }}">{{ entry.article_title }}</a>{% else %}{{ entry.article_title }} <span class="small text-muted">(deleted)</span>{% endif %}</td>
+                <td>{{ entry.approved_by.username|default:"—" }}</td>
+                <td class="text-nowrap">{{ entry.received_at|date:"j M Y, g:i a" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3" class="text-muted">No approvals logged yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

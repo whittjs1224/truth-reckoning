@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article class="article-body mx-auto">
+    {% if not article.approved %}
+        <div class="alert alert-warning">Waiting for review: only the author and the responsible editors can see this article.</div>
+    {% endif %}
+    <p class="small text-muted mb-1"><a href="{% url 'news:home' %}">Articles</a>{% if article.publisher %} › <a href="{{ article.publisher.get_absolute_url }}">{{ article.publisher.name }}</a>{% endif %}</p>
+    <h1 class="headline display-6 mb-2">{{ article.title }}</h1>
+    {% include "news/includes/byline.html" %}
+    {% if user.is_authenticated and user.is_reader %}
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            {% url 'news:toggle_journalist' article.author.pk as journalist_url %}
+            {% include "news/includes/follow_button.html" with url=journalist_url following=following_author name=article.author.username %}
+            {% if article.publisher %}
+                {% url 'news:toggle_publisher' article.publisher.pk as publisher_url %}
+                {% include "news/includes/follow_button.html" with url=publisher_url following=following_publisher name=article.publisher.name %}
+            {% endif %}
+        </div>
+    {% endif %}
+    {% if can_edit %}
+        <div class="d-flex gap-2 mb-4">
+            {% if not article.approved and user.is_editor %}<a class="btn btn-sm btn-primary" href="{% url 'news:review' article.pk %}">Review and approve</a>{% endif %}
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'news:article_update' article.pk %}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'news:article_delete' article.pk %}">Delete</a>
+        </div>
+    {% endif %}
+    <div class="article-text">{{ article.content|linebreaks }}</div>
+</article>
+{% endblock %}
