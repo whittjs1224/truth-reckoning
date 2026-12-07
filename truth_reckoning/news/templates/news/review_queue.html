@@ -3,6 +3,9 @@
 {% block content %}
 <h1 class="headline h2 mb-1">Waiting for review</h1>
 <p class="text-muted mb-4">Articles for the publications you edit, plus independent articles. Oldest first.</p>
+{% if not user.edited_publications.exists %}
+    <div class="alert alert-info">You don't edit any publications yet, so this queue shows independent articles only. <a href="{% url 'news:publisher_create' %}">Create a publication</a>, or ask the editor of an existing one to add you to its staff.</div>
+{% endif %}
 {% if articles %}
 <div class="table-responsive">
     <table class="table align-middle bg-white">

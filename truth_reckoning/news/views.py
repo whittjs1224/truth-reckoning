@@ -17,7 +17,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .models import Article, Newsletter, Publisher, User
-from .permissions import can_edit_article, newsletters_editable_by
+from .permissions import (can_edit_article, newsletters_editable_by,
+                          publishers_editable_by)
 
 ARTICLES_PER_PAGE = 10
 
@@ -100,8 +101,10 @@ def publisher_list(request):
     publishers = Publisher.objects.annotate(
         article_count=Count("articles", filter=Q(articles__approved=True))
     )
+    managed = set(publishers_editable_by(request.user)
+                  .values_list("pk", flat=True))
     return render(request, "news/publisher_list.html",
-                  {"publishers": publishers})
+                  {"publishers": publishers, "managed": managed})
 
 
 def publisher_detail(request, pk):
@@ -112,7 +115,9 @@ def publisher_detail(request, pk):
                  and user.subscribed_publishers.filter(pk=pk).exists())
     return render(request, "news/publisher_detail.html", {
         "publisher": publisher,
+        "editors": publisher.editors.all(),
         "journalists": publisher.journalists.all(),
+        "can_manage": publishers_editable_by(user).filter(pk=pk).exists(),
         "page_obj": _page(request,
                           _approved_articles().filter(publisher=publisher)),
         "following": following,

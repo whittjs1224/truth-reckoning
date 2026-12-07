@@ -7,24 +7,13 @@ Each view checks three things (Planning/access_control_and_security.md):
 """
 
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .emails import send_newsletter
 from .forms import ArticleForm, NewsletterForm
 from .models import Article, Newsletter
-from .permissions import articles_editable_by, newsletters_editable_by
-
-
-def needs(codename):
-    """Decorator: logged in AND has news.<codename>, else 403."""
-    def decorator(view):
-        return login_required(
-            permission_required(f"news.{codename}",
-                                raise_exception=True)(view)
-        )
-    return decorator
+from .permissions import articles_editable_by, needs, newsletters_editable_by
 
 
 def _after_save(user, article=None):

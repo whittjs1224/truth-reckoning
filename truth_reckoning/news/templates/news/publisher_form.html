@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{% if creating %}New publication{% else %}Edit {{ publisher.name }}{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm"><div class="card-body p-4">
+            <h1 class="headline h3 mb-1">{% if creating %}New publication{% else %}Edit “{{ publisher.name }}”{% endif %}</h1>
+            <p class="text-muted small mb-4">{% if creating %}You will be one of its editors. Choose any other editors and the journalists who write for it.{% else %}Change the details, and choose who edits and writes for this publication.{% endif %}</p>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+                {% include "includes/form_field.html" with field=form.name %}
+                {% include "includes/form_field.html" with field=form.description %}
+                {% include "includes/form_field.html" with field=form.website %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {% include "news/includes/staff_checklist.html" with field=form.editors title="Editors" empty="No users have the Editor role yet." %}
+                    </div>
+                    <div class="col-md-6">
+                        {% include "news/includes/staff_checklist.html" with field=form.journalists title="Journalists" empty="No users have the Journalist role yet." %}
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">{% if creating %}Create publication{% else %}Save changes{% endif %}</button>
+                <a class="btn btn-outline-secondary" href="{% if publisher %}{{ publisher.get_absolute_url }}{% else %}{% url 'news:publisher_list' %}{% endif %}">Cancel</a>
+            </form>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

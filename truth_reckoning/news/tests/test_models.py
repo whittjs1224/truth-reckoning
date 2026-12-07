@@ -72,7 +72,8 @@ class NoneRuleTests(TestCase):
 
 
 class GroupPermissionTests(TestCase):
-    """Migration 0002 gives each group the planned permissions."""
+    """Migrations 0002 and 0003 give each group the planned
+    permissions."""
 
     def codenames(self, name):
         """The permission codenames of a group."""
@@ -90,6 +91,14 @@ class GroupPermissionTests(TestCase):
         self.assertIn("approve_article", self.codenames("Editors"))
         self.assertNotIn("approve_article", self.codenames("Journalists"))
         self.assertNotIn("add_article", self.codenames("Editors"))
+
+    def test_only_editors_manage_publications(self):
+        """Migration 0003: add, change and delete publisher belong to
+        Editors only."""
+        manage = {"add_publisher", "change_publisher", "delete_publisher"}
+        self.assertTrue(manage <= self.codenames("Editors"))
+        self.assertFalse(manage & self.codenames("Journalists"))
+        self.assertFalse(manage & self.codenames("Readers"))
 
     def test_journalists_create(self):
         """Journalists can add articles and newsletters."""

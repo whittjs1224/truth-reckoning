@@ -70,7 +70,7 @@ On phones the links fold into Bootstrap's menu button.
 | 1 | Home: latest approved articles, with search | `/` | Everyone | `news/article_list.html` |
 | 2 | Article page | `/articles/<id>/` | Everyone (unapproved: its author and responsible editors only) | `news/article_detail.html` |
 | 3 | Publications list | `/publishers/` | Everyone | `news/publisher_list.html` |
-| 4 | Publication page: description, journalists, approved articles, Follow button | `/publishers/<id>/` | Everyone | `news/publisher_detail.html` |
+| 4 | Publication page: description, editors, journalists, approved articles, Follow button; Edit and Delete buttons for its editors | `/publishers/<id>/` | Everyone | `news/publisher_detail.html` |
 | 5 | Journalist page: approved articles, newsletters, publications, Follow button | `/journalists/<id>/` | Everyone | `news/journalist_detail.html` |
 | 6 | Newsletters list | `/newsletters/` | Everyone | `news/newsletter_list.html` |
 | 7 | Newsletter page: description and its articles | `/newsletters/<id>/` | Everyone | `news/newsletter_detail.html` |
@@ -84,11 +84,13 @@ On phones the links fold into Bootstrap's menu button.
 | 15 | Review queue | `/review/` | Editors | `news/review_queue.html` |
 | 16 | Review an article | `/review/<id>/` | Responsible editors | `news/review.html` |
 | 17 | Approval log | `/approvals/` | Editors | `news/approval_log.html` |
-| 18 | Register (reader or journalist) | `/accounts/register/` | Visitors | `accounts/register.html` |
+| 18 | Register (reader, journalist or editor) | `/accounts/register/` | Visitors | `accounts/register.html` |
 | 19 | Log in | `/accounts/login/` | Visitors | `accounts/login.html` |
 | 20 | Forgot password / set a new password | `/accounts/forgot-password/`, `/accounts/reset/<token>/` | Visitors | `accounts/…` |
 | 21 | Error pages | — | Anyone | `403.html`, `404.html`, `500.html` |
-| 22 | Admin site | `/admin/` | The admin | Django's |
+| 22 | Admin site | `/admin/` | The site operator (oversight only) | Django's |
+| 23 | New publication / edit publication and staff | `/publishers/new/`, `/publishers/<id>/edit/` | Editors (edit: its own editors) | `news/publisher_form.html` |
+| 24 | Delete publication | `/publishers/<id>/delete/` | Its editors (refused while it has articles) | `news/publisher_delete.html` |
 
 **Actions that aren't pages** (POST only, each returning to the page it
 came from):
@@ -155,6 +157,17 @@ came from):
   **Delete**.
 
 ## 7. Key user journeys
+
+### 7.0 An editor sets up a publication
+
+1. Registers as an **Editor** and lands on the **Review queue**, which
+   explains that they don't edit any publications yet.
+2. **Publications** → **+ New publication**: name, description, website,
+   and checklists of editors (they are always included) and journalists.
+3. The publication page shows its staff, with **Edit details and staff**
+   and **Delete** buttons for its editors only.
+4. The journalists ticked can now choose the publication when writing an
+   article; its articles appear in its editors' review queues.
 
 ### 7.1 A journalist's article reaches readers
 

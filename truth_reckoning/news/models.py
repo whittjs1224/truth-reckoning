@@ -109,7 +109,11 @@ class User(AbstractUser):
 
 
 class Publisher(models.Model):
-    """A publication, with its editors and journalists (set by the admin)."""
+    """A publication, with its editors and journalists.
+
+    Editors create publications and choose their staff on the website
+    (publisher_views.py).
+    """
 
     name = models.CharField(max_length=120, unique=True)
     description = models.TextField(blank=True)

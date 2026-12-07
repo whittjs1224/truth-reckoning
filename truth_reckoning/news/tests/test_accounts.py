@@ -21,7 +21,8 @@ def register_data(username, role, email=None, password=PASSWORD):
 
 
 class RegisterTests(TestCase):
-    """Registration creates readers and journalists only."""
+    """Registration creates readers, journalists and editors, each in
+    their role's group."""
 
     def test_reader_registration(self):
         """A reader is created, put in Readers and logged in."""
@@ -40,10 +41,23 @@ class RegisterTests(TestCase):
         user = User.objects.get(username="maya")
         self.assertTrue(user.groups.filter(name="Journalists").exists())
 
-    def test_cannot_register_as_editor(self):
-        """A tampered form asking for 'editor' is refused."""
+    def test_editor_registration(self):
+        """An editor is created, put in Editors (with the approve and
+        publication permissions) and taken to the review queue."""
         response = self.client.post(reverse("accounts:register"),
-                                    register_data("sneaky", "editor"))
+                                    register_data("edie", "editor"))
+        self.assertRedirects(response, reverse("news:review_queue"))
+        user = User.objects.get(username="edie")
+        self.assertEqual(user.role, User.Role.EDITOR)
+        self.assertTrue(user.groups.filter(name="Editors").exists())
+        self.assertTrue(user.has_perm("news.approve_article"))
+        self.assertTrue(user.has_perm("news.add_publisher"))
+
+    def test_unknown_role_is_refused(self):
+        """A tampered form asking for a role that doesn't exist is
+        refused."""
+        response = self.client.post(reverse("accounts:register"),
+                                    register_data("sneaky", "admin"))
         self.assertEqual(response.status_code, 200)
         self.assertFalse(User.objects.filter(username="sneaky").exists())
 

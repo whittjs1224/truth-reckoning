@@ -1,0 +1,16 @@
+{# A list of checkboxes for choosing a publication's editors or journalists. #}
+<fieldset class="mb-3">
+    <legend class="form-label fs-6">{{ title }}</legend>
+    <div class="article-checklist border rounded p-2 bg-white">
+        {% for choice in field %}
+            <div class="form-check">
+                {{ choice.tag }}
+                <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+            </div>
+        {% empty %}
+            <p class="text-muted small mb-0">{{ empty }}</p>
+        {% endfor %}
+    </div>
+    <div class="form-text">{{ field.help_text }}</div>
+    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+</fieldset>

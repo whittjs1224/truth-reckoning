@@ -18,7 +18,7 @@
                         </div>
                     {% endfor %}
                     {% for error in form.role.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
-                    <div class="form-text">Editors are appointed by the site's administrator.</div>
+                    <div class="form-text">Editors can create publications and choose their staff once registered.</div>
                 </fieldset>
                 {% include "includes/form_field.html" with field=form.username %}
                 {% include "includes/form_field.html" with field=form.email %}

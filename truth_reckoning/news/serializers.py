@@ -102,8 +102,8 @@ class NewsletterSerializer(serializers.ModelSerializer):
 
 
 class PublisherSerializer(serializers.ModelSerializer):
-    """A publication with its staff (api_design.md 5.4). Read-only:
-    publications are managed in the admin site."""
+    """A publication with its staff (api_design.md 5.4). Read-only in
+    the API: editors manage publications on the website."""
 
     editors = UserSummarySerializer(many=True, read_only=True)
     journalists = UserSummarySerializer(many=True, read_only=True)

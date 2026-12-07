@@ -82,7 +82,9 @@ action. The source of truth, `approved` on the article, is always correct.
 | When this is deleted | Effect | Rule |
 |---|---|---|
 | A journalist with articles | **Refused**: the admin deactivates the account instead, keeping the articles' authorship | `Article.author`: `PROTECT` |
-| A publication with articles | **Refused**: its articles would otherwise lose their publication | `Article.publisher`: `PROTECT` |
+| A publication with articles | **Refused**: its editors see "can't be deleted yet" with the number of articles, and nothing changes | `Article.publisher`: `PROTECT`, checked first by the delete page |
+| A publication's last editor removed | **Refused**: "Choose at least one editor." | Publication form validation |
+| A journalist removed from a publication | Their existing articles stay in it; editing one asks them to choose a publication they still write for, instead of silently making it independent | Article form and model `clean()` |
 | An editor who approved articles | The articles stay approved; `approved_by` becomes empty | `SET_NULL` |
 | An article | Removed from newsletters; its approval-log entry keeps the copied title | Junction rows deleted; `ApprovalLog.article`: `SET_NULL` |
 | A journalist's newsletter | Deleted; its articles are unaffected | Junction rows only |

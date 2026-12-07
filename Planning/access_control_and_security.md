@@ -10,13 +10,18 @@ Requirement IDs refer to `requirements.md`.
 |---|---|---|
 | `reader` | **Readers** | Registration |
 | `journalist` | **Journalists** | Registration |
-| `editor` | **Editors** | The admin only |
+| `editor` | **Editors** | Registration |
 | — (superuser) | none needed | `createsuperuser` |
 
 The custom user model's `save()` method puts each user in the group named
 after their role and removes them from the other two, so role and group can
-never disagree (FR-7). Users can't change their own role; only the admin
-can, in the admin site.
+never disagree (FR-7). Users choose their role when they register and
+can't change it afterwards; only the site operator can, in the admin site.
+
+An editor's powers are limited to **their own publications** (plus
+independent articles), so registering as an editor gives no access to
+anyone else's publication. A publication's existing editors decide who else
+edits it.
 
 ## 2. Group permissions
 
@@ -37,9 +42,14 @@ editing.
 | `change_newsletter` | — | ✓ | ✓ |
 | `delete_newsletter` | — | ✓ | ✓ |
 | `view_publisher` | ✓ | ✓ | ✓ |
+| `add_publisher` | — | — | ✓ |
+| `change_publisher` | — | — | ✓ |
+| `delete_publisher` | — | — | ✓ |
 
-The first nine rows are exactly the task's lists: readers view; editors
-view, update and delete; journalists create, view, update and delete. As in
+The article and newsletter rows are exactly the task's lists: readers
+view; editors view, update and delete; journalists create, view, update
+and delete. The publisher rows let editors run publications on the
+website (added by migration 0003). As in
 shop_local, a **data migration** creates the groups and assigns these
 permissions, so they exist on any fresh database after `migrate`.
 
@@ -62,6 +72,7 @@ things:
 | A journalist | Their **own** articles and newsletters | `author=request.user` |
 | An editor | Articles of the publications they edit, **plus independent articles** | `Q(publisher__editors=user) \| Q(publisher__isnull=True)` |
 | An editor | Any newsletter | (no extra filter: FR-29) |
+| An editor | The publications they are an editor of: details, staff, deletion | `Publisher.objects.filter(editors=user)` |
 
 On the website, an article outside the user's scope simply isn't found
 (404), which reveals nothing. In the API, approved articles are readable by
@@ -85,7 +96,9 @@ in their care (section 3) · → login: sent to log in first
 | Send a newsletter to subscribers | → login | — (403) | own | — (403) |
 | Review queue, review page, **approve** | → login | — (403) | — (403) | scope |
 | Approval log | → login | — (403) | — (403) | ✓ |
-| Admin site | — | — | — | — (admin only) |
+| Create a publication | → login | — (403) | — (403) | ✓ |
+| Edit a publication, choose its staff, delete it (no articles) | → login | — (403) | — (403) | own (404 otherwise) |
+| Admin site | — | — | — | — (site operator only) |
 
 **Journalists can't approve their own work.** Only the Editors group has
 `approve_article`, and journalists aren't editors, so no article can skip

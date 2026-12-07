@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from . import editor_views, journalist_views, views
+from . import editor_views, journalist_views, publisher_views, views
 
 app_name = "news"
 
@@ -41,6 +41,14 @@ urlpatterns = [
     path("review/<int:pk>/", editor_views.review, name="review"),
     path("review/<int:pk>/approve/", editor_views.approve, name="approve"),
     path("approvals/", editor_views.approval_log, name="approval_log"),
+
+    # Editors: publications and their staff
+    path("publishers/new/", publisher_views.publisher_create,
+         name="publisher_create"),
+    path("publishers/<int:pk>/edit/", publisher_views.publisher_update,
+         name="publisher_update"),
+    path("publishers/<int:pk>/delete/", publisher_views.publisher_delete,
+         name="publisher_delete"),
 
     # Readers
     path("feed/", views.feed, name="feed"),

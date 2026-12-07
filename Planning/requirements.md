@@ -25,24 +25,26 @@ newsletters: curated collections of approved articles.
 
 Every account has exactly one **role**, stored on the custom user model.
 Saving a user puts them in the Django **group** with the same name, and the
-group carries that role's permissions.
+group carries that role's permissions (section 4.2).
 
 | Role | Who they are | How they get the role |
 |---|---|---|
 | **Visitor** | Anyone not logged in | Default |
 | **Reader** | Someone who follows the news | Registers and chooses "Reader" |
 | **Journalist** | A writer, independent or affiliated with publications | Registers and chooses "Journalist" |
-| **Editor** | Checks and approves articles for one or more publications | Appointed by the admin (can't self-register) |
+| **Editor** | Runs publications: creates them, chooses their staff, and checks and approves their articles | Registers and chooses "Editor" |
 | **Admin** | The site operator | Created with `createsuperuser` |
 
-**Why editors can't sign themselves up:** an editor's approval sends an
-article to every subscriber. Letting anyone grant themselves that power
-would defeat the review step.
+**Why editors can sign themselves up, safely:** an editor's power is
+limited to their own publications. A new editor's review queue holds only
+independent articles until they create a publication, or an existing
+publication's editors add them to its staff. Journalists still can't
+approve anything, so no article skips review.
 
 **Roles and groups are different things.** The role is a field on the user
-that says who they are; the group is a set of permissions. The app keeps
-them in step automatically, so the reviewer can see both: the role in the
-user's profile, the group in the admin site.
+that says what they are; the group is a set of permissions. The app keeps
+them in step automatically whenever a user is saved, including at
+registration.
 
 ---
 
@@ -85,10 +87,14 @@ user's profile, the group in the admin site.
 - **E4.** As an editor, I want to edit and delete newsletters.
 - **E5.** As an editor, I want to approve, update and delete articles
   through the API.
+- **E6.** As an editor, I want to register myself and create a publication
+  on the website, becoming its first editor.
+- **E7.** As an editor, I want to choose my publication's editors and
+  journalists, change its details, and delete it if it has no articles.
 
 ### Admin
-- **A1.** As the admin, I want to create publications and assign their
-  editors and journalists, and appoint editors.
+- **A1.** As the admin, I want to oversee all data in the admin site; no
+  everyday task should need it.
 
 ---
 
@@ -101,7 +107,7 @@ Priority: **M** = must have (required by the task), **S** = should have,
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-1 | Visitors can register with a username, a unique email address, a password entered twice, and a role: **Reader** or **Journalist**. | M |
+| FR-1 | Visitors can register with a username, a unique email address, a password entered twice, and a role: **Reader**, **Journalist** or **Editor**. Registration puts the user in their role's group, giving them its permissions. | M |
 | FR-2 | Passwords must pass Django's password validators. | M |
 | FR-3 | Users can log in and log out (logout by POST only). A failed login gives a general message. | M |
 | FR-4 | Users can reset a forgotten password by email, through a link that expires and works once. | S |
@@ -115,17 +121,19 @@ Priority: **M** = must have (required by the task), **S** = should have,
 | FR-7 | Saving a user puts them in the group matching their role and removes them from the other role groups. | M |
 | FR-8 | The three groups, and their permissions, are created automatically by a data migration: | M |
 | | **Readers**: view articles, view newsletters | |
-| | **Editors**: view, change and delete articles and newsletters, plus the custom permission **approve articles** | |
+| | **Editors**: view, change and delete articles and newsletters, plus the custom permission **approve articles**, plus add, change and delete publications (migration 0003) | |
 | | **Journalists**: add, view, change and delete articles and newsletters | |
-| FR-9 | Reader-only fields (subscriptions) are emptied for users who aren't readers; journalist-only data (independently published articles and newsletters) can only belong to journalists. | M |
+| FR-9 | Reader-only fields (subscriptions) are emptied for users who aren't readers; journalist-only data (independently published articles and newsletters) can only belong to journalists. See section 6. | M |
 
 ### 4.3 Publications
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-10 | The admin creates publications, each with a name, a description and an optional website. | M |
+| FR-10 | Editors create publications on the website, each with a unique name, a description and an optional website. The creator becomes one of its editors. | M |
 | FR-11 | A publication can have many editors and many journalists, and a user can belong to many publications. | M |
-| FR-12 | Everyone can see a list of publications and each publication's page, with its approved articles and its journalists. | M |
+| FR-12 | Everyone can see a list of publications and each publication's page, with its approved articles, its editors and its journalists. | M |
+| FR-12a | A publication's editors can change its details and choose its staff: editors (users with the Editor role; at least one) and journalists (users with the Journalist role). Other editors can't (404). | M |
+| FR-12b | A publication's editors can delete it while it has no articles; with articles, deletion is refused so no article loses its publication. | S |
 
 ### 4.4 Articles
 
@@ -189,7 +197,7 @@ Full details are in `api_design.md`.
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-42 | Every model is registered in the admin site, where the admin manages publications, their members, and editor appointments. | M |
+| FR-42 | Every model is registered in the admin site for the site operator's oversight. Every user workflow (registering any role, managing publications and staff) is available on the website, so none depends on the admin site. | M |
 
 ---
 
@@ -204,7 +212,7 @@ Full details are in `api_design.md`.
 | **ApprovalLog** | received_at, article title (copied) | The article (kept if deleted: null), the approving editor |
 | **Token** (from DRF) | key | One per user |
 
-Tables are normalized to third normal form; the reasoning and diagram are
+Tables are normalised to third normal form; the reasoning and diagram are
 in `data_model.md`.
 
 ---
@@ -235,7 +243,7 @@ The task says that when a user is a journalist, the reader fields should be
 | NFR-2 | Security | Every page and API endpoint checks login, role and, where relevant, ownership or publication membership. |
 | NFR-3 | Security | CSRF protection on every form; changes only by POST. |
 | NFR-4 | Security | Secrets (secret key, database and email passwords) in a `.env` file that is never committed. |
-| NFR-5 | Data | MariaDB, with the whole schema and the groups created by `migrate`. Tables normalized to 3NF. |
+| NFR-5 | Data | MariaDB, with the whole schema and the groups created by `migrate`. Tables normalised to 3NF. |
 | NFR-6 | Reliability | Approval is saved first; emails and the API post run after the save is committed, and their failures are logged, not shown as errors. |
 | NFR-7 | Reliability | The self-POST to `/api/approved/` has a timeout, so approval never hangs. |
 | NFR-8 | Usability | Bootstrap 5, works on phones and desktops, clear messages after every action. |
@@ -277,16 +285,16 @@ The task says that when a user is a journalist, the reader fields should be
 |---|---|
 | Design first: functional and non-functional requirements | Sections 4 and 7 |
 | Plan the UI/UX | `ui_layout.md` |
-| Normalize the tables | Section 5, `data_model.md` |
+| Normalise the tables | Section 5, `data_model.md` |
 | 1–2. Project and app | Section 1 |
 | 3. Article model | FR-13 to FR-17 |
-| 3. Publisher model | FR-10 to FR-12 |
+| 3. Publisher model | FR-10 to FR-12b |
 | 3. Newsletter model | FR-27 to FR-31 |
 | 3. Custom user, roles, groups, permissions | FR-6 to FR-9, section 6 |
 | 4. Editors review and approve; access control | FR-19 to FR-20, NFR-2 |
 | 4. Signals: email subscribers, POST to `/api/approved/` | FR-21 to FR-23 |
 | 5. REST API endpoints | FR-33 to FR-41 |
 | 5. Token authentication and `/api/token/` | FR-32 |
-| 5. Authorization by role | FR-36 to FR-39 |
+| 5. Authorisation by role | FR-36 to FR-39 |
 | 6. Automated API tests | NFR-11, `api_design.md` |
 | MariaDB | NFR-5 |

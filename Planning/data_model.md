@@ -1,7 +1,7 @@
-# Truth Reckoning: Data Model and Normalization
+# Truth Reckoning: Data Model and Normalisation
 
 This document designs the database tables and shows that they are
-normalized to **third normal form (3NF)**, as the task requires before
+normalised to **third normal form (3NF)**, as the task requires before
 implementation. Requirement IDs refer to `requirements.md`.
 
 ## 1. Diagram
@@ -99,7 +99,7 @@ approved (FR-21, FR-22).
 | `authtoken_token` | One API token per user (DRF) |
 | `django_session` | Logged-in sessions |
 
-## 3. Normalization
+## 3. Normalisation
 
 ### 3.1 First normal form (1NF): one value per cell, no repeating groups
 
@@ -150,7 +150,7 @@ them consistent:
 | An article's author is a journalist | Model validation (`clean`), forms and serializers |
 | An article's publisher is one the author belongs to | Model validation, forms and serializers |
 | Only readers have subscriptions; subscribed journalists are journalists | The user's `save()` clears subscriptions for other roles; the subscribe views check roles |
-| Publication editors are editors; publication journalists are journalists | Admin-form validation |
+| Publication editors are editors; publication journalists are journalists | The publication form offers only users with those roles |
 | A newsletter contains only approved articles | Form and serializer validation |
 | Deleting never breaks history | `PROTECT` on article authors and publishers; `SET_NULL` on approvals and log entries |
 

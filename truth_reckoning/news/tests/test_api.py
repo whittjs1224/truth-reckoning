@@ -441,7 +441,7 @@ class PublisherAndProfileTests(NewsroomTestCase):
                          [{"id": self.maya.pk, "username": "maya"}])
 
     def test_publishers_are_read_only(self):
-        """Publications are managed in the admin -> 405."""
+        """Publications are managed on the website, not the API -> 405."""
         self.login(self.editor)
         response = self.client.post(reverse("api:publisher-list"),
                                     {"name": "New paper"}, format="json")

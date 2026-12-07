@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Publications{% endblock %}
 {% block content %}
-<h1 class="headline h2 mb-4">Publications</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="headline h2 mb-0">Publications</h1>
+    {% if perms.news.add_publisher %}<a class="btn btn-primary" href="{% url 'news:publisher_create' %}">+ New publication</a>{% endif %}
+</div>
 <div class="row g-3">
     {% for publisher in publishers %}
         <div class="col-md-6 col-lg-4">
             <div class="card side-card h-100"><div class="card-body">
                 <h2 class="h5 headline"><a class="stretched-link" href="{{ publisher.get_absolute_url }}">{{ publisher.name }}</a></h2>
+                {% if publisher.pk in managed %}<span class="badge text-bg-secondary mb-2">You edit this</span>{% endif %}
                 <p class="small text-muted mb-2">{{ publisher.article_count }} published article{{ publisher.article_count|pluralize }}</p>
                 <p class="mb-0 small">{{ publisher.description|truncatewords:30 }}</p>
             </div></div>

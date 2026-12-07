@@ -1,4 +1,5 @@
-"""Scope rules: WHICH articles and newsletters a user may change.
+"""Scope rules: WHICH articles, newsletters and publications a user may
+change.
 
 Django permissions say what kind of thing a user may do (e.g. change
 articles). These functions add the third layer from
@@ -6,7 +7,20 @@ Planning/access_control_and_security.md: whose articles. The website views
 and the API both use them, so the rules live in one place.
 """
 
-from .models import Article, Newsletter
+from django.contrib.auth.decorators import login_required, permission_required
+
+from .models import Article, Newsletter, Publisher
+
+
+def needs(codename):
+    """Decorator for website views: logged in (else the login page) AND
+    has the Django permission news.<codename> (else 403)."""
+    def decorator(view):
+        return login_required(
+            permission_required(f"news.{codename}",
+                                raise_exception=True)(view)
+        )
+    return decorator
 
 
 def articles_editable_by(user):
@@ -36,6 +50,14 @@ def newsletters_editable_by(user):
     if user.is_editor:
         return Newsletter.objects.all()
     return Newsletter.objects.none()
+
+
+def publishers_editable_by(user):
+    """Publications a user may edit, staff or delete: an editor's own
+    publications (the ones they are an editor of). Everyone else: none."""
+    if not user.is_authenticated or not user.is_editor:
+        return Publisher.objects.none()
+    return Publisher.objects.filter(editors=user)
 
 
 def can_edit_article(user, article):

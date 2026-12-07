@@ -12,7 +12,7 @@ Two receivers listen for it:
 
 A custom signal is used instead of post_save because post_save fires on
 every save of every article, and would need extra code to detect the
-moment of approval. See Planning/diagrams/approval_sequence.png.
+moment of approval. See Planning/diagrams/approval_sequence.pdf.
 """
 
 import logging

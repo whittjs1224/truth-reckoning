@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ publisher.name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="card shadow-sm"><div class="card-body p-4 text-center">
+            {% if article_count %}
+                <h1 class="h4 headline mb-3">“{{ publisher.name }}” can't be deleted yet</h1>
+                <p class="text-muted">It still has {{ article_count }} article{{ article_count|pluralize }}. Delete them, or have their journalists move them to another publication, first.</p>
+                <a class="btn btn-outline-secondary" href="{{ publisher.get_absolute_url }}">Back to the publication</a>
+            {% else %}
+                <h1 class="h4 headline mb-3">Delete “{{ publisher.name }}”?</h1>
+                <p class="text-muted small">Its staff and subscribers are unlinked from it. This can't be undone.</p>
+                {# Only a POST deletes anything: opening this page changes nothing #}
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, delete</button>
+                    <a class="btn btn-outline-secondary" href="{{ publisher.get_absolute_url }}">Cancel</a>
+                </form>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+{% endblock %}

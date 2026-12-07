@@ -8,9 +8,17 @@
         {% url 'news:toggle_publisher' publisher.pk as follow_url %}
         {% include "news/includes/follow_button.html" with url=follow_url name="" %}
     {% endif %}
+    {% if can_manage %}
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'news:publisher_update' publisher.pk %}">Edit details and staff</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'news:publisher_delete' publisher.pk %}">Delete</a>
+    {% endif %}
 </div>
 {% if publisher.description %}<p class="lead fs-6">{{ publisher.description|linebreaksbr }}</p>{% endif %}
 {% if publisher.website %}<p class="small"><a href="{{ publisher.website }}" rel="noopener" target="_blank">{{ publisher.website }}</a></p>{% endif %}
+{% if editors %}
+    <p class="small mb-1">Editors:
+        {% for editor in editors %}{{ editor.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
 {% if journalists %}
     <p class="small">Journalists:
         {% for journalist in journalists %}<a href="{% url 'news:journalist_detail' journalist.pk %}">{{ journalist.username }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>

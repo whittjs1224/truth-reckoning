@@ -9,6 +9,8 @@ from django.contrib.auth.forms import (
     UserCreationForm,
 )
 
+from django.db.models import Q
+
 from .models import Article, Newsletter, Publisher, User
 
 
@@ -32,13 +34,15 @@ class BootstrapMixin:
 
 # ------------------------------------------------------------- accounts
 class RegisterForm(BootstrapMixin, UserCreationForm):
-    """Sign-up form. Visitors may choose Reader or Journalist only:
-    editors are appointed by the admin."""
+    """Sign-up form for all three roles. Saving the user puts them in
+    their role's group, which gives them that role's permissions."""
 
     ROLE_CHOICES = [
         (User.Role.READER, "Reader: follow publications and journalists"),
         (User.Role.JOURNALIST, "Journalist: write articles and "
                                "newsletters"),
+        (User.Role.EDITOR, "Editor: run publications and review and "
+                           "approve articles"),
     ]
 
     role = forms.ChoiceField(label="I am a…", choices=ROLE_CHOICES,
@@ -92,11 +96,18 @@ class ArticleForm(BootstrapMixin, forms.ModelForm):
         widgets = {"content": forms.Textarea(attrs={"rows": 14})}
 
     def __init__(self, *args, **kwargs):
-        """Limit the publication choices to the author's publications."""
+        """Limit the publication choices to the author's publications.
+
+        The article's current publication is kept in the list even if
+        the author has since been removed from it, so it is never changed
+        silently; the model's clean() then asks for another choice.
+        """
         super().__init__(*args, **kwargs)
         author = self.instance.author
         field = self.fields["publisher"]
-        field.queryset = Publisher.objects.filter(journalists=author)
+        field.queryset = Publisher.objects.filter(
+            Q(journalists=author) | Q(pk=self.instance.publisher_id)
+        ).distinct()
         field.empty_label = "Independent (no publication)"
         field.help_text = "Only publications the author writes for are listed."
 
@@ -115,6 +126,51 @@ class NewsletterForm(BootstrapMixin, forms.ModelForm):
         model = Newsletter
         fields = ["title", "description", "articles"]
         widgets = {"description": forms.Textarea(attrs={"rows": 5})}
+
+
+# ------------------------------------------------------------ publications
+class PublisherForm(BootstrapMixin, forms.ModelForm):
+    """Create or edit a publication and choose its staff (editors only).
+
+    Only users with the Editor role can be chosen as editors, and only
+    journalists as journalists.
+    """
+
+    editors = forms.ModelMultipleChoiceField(
+        queryset=User.objects.filter(role=User.Role.EDITOR,
+                                     is_active=True).order_by("username"),
+        widget=forms.CheckboxSelectMultiple,
+        error_messages={"required": "Choose at least one editor."},
+        help_text="Editors review and approve this publication's articles "
+                  "and can change its details and staff. Keep at least "
+                  "one.",
+    )
+    journalists = forms.ModelMultipleChoiceField(
+        queryset=User.objects.filter(role=User.Role.JOURNALIST,
+                                     is_active=True).order_by("username"),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+        help_text="Journalists can write articles for this publication. "
+                  "Removing one keeps the articles they already wrote.",
+    )
+
+    class Meta:
+        model = Publisher
+        fields = ["name", "description", "website", "editors",
+                  "journalists"]
+        widgets = {"description": forms.Textarea(attrs={"rows": 4})}
+
+    def clean_name(self):
+        """Names are unique, ignoring capital letters."""
+        name = self.cleaned_data["name"].strip()
+        clash = Publisher.objects.filter(name__iexact=name)
+        if self.instance.pk:
+            clash = clash.exclude(pk=self.instance.pk)
+        if clash.exists():
+            raise forms.ValidationError(
+                "A publication with that name already exists."
+            )
+        return name
 
 
 # ------------------------------------------------------------ admin site

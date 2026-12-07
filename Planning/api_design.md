@@ -127,7 +127,7 @@ Email addresses are never included.
 
 | Field | Type | Notes |
 |---|---|---|
-| `id`, `name`, `description`, `website` | | Read-only through the API (publications are managed by the admin) |
+| `id`, `name`, `description`, `website` | | Read-only through the API (editors manage publications on the website) |
 | `editors`, `journalists` | lists of `{"id", "username"}` | Read-only |
 | `article_count` | integer | Approved articles |
 
@@ -195,6 +195,7 @@ every article, needing extra code to detect the change.
 
 ![Approval sequence diagram](diagrams/approval_sequence.pdf)
 
+
 | Part | Where | Does |
 |---|---|---|
 | `article_approved = Signal()` | `news/signals.py` | The custom signal, sent with `article` and `approved_by` |
@@ -254,6 +255,9 @@ runs the after-commit signal inside each test.
 | Signal logic | ✓ approval emails each subscriber once (a reader following both journalist and publication gets one email); ✓ `requests.post` called once with the article ID, the editor's token and a timeout; ✓ a failing POST (mock raises `ConnectionError`) leaves the article approved; ✓ no emails or POST when an approval is refused |
 | `/api/approved/` | ✓ editor posts → 201 log entry; ✗ reader → 403; ✗ unapproved article → 400 |
 | The "None" rule | ✓ `users/me/` returns `null` reader fields for a journalist, and `null` journalist fields for a reader |
+
+Postman screenshots of the main requests are a useful extra, kept in
+`Planning/api_testing/`; the automated tests are the required evidence.
 
 ## 10. Traceability to the task
 

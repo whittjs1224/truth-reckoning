@@ -5,6 +5,9 @@
     <h1 class="headline h2 mb-0">My articles</h1>
     <a class="btn btn-primary" href="{% url 'news:article_create' %}">+ New article</a>
 </div>
+{% if not user.publications.exists %}
+    <div class="alert alert-info">You don't write for any publications yet, so your articles are independent. To write for a publication, ask one of its editors (listed on its <a href="{% url 'news:publisher_list' %}">publication page</a>) to add you to its journalists.</div>
+{% endif %}
 {% if articles %}
 <div class="table-responsive mb-5">
     <table class="table align-middle bg-white">

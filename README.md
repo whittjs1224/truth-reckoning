@@ -1,25 +1,295 @@
-# Truth Reckoning: Planning
+# Truth Reckoning
 
-Planning documents for **Truth Reckoning**, a Django news application in
-which independent journalists write articles, editors review and approve
-them, and readers follow the publications and journalists they trust.
+**Truth Reckoning** is a Django news application. Journalists write
+articles, independently or for a publication; editors review and approve
+them; and readers follow the publications and journalists they trust. When
+an editor approves an article, a custom Django signal emails every
+subscriber and logs the approval through the app's own REST API.
 
-## Documents
+## Features
 
-| File | Contents |
+| Role | Can |
 |---|---|
-| [requirements.md](requirements.md) | Roles, user stories, functional and non-functional requirements, scope, assumptions, and how each task step is covered |
-| [data_model.md](data_model.md) | The tables, their links and delete rules, and how they are normalized to third normal form |
-| [ui_layout.md](ui_layout.md) | Visual style, navigation by role, every page and its URL, wireframes, user journeys |
-| [access_control_and_security.md](access_control_and_security.md) | Roles, groups and permissions, the three layers of checks, website and API access matrices, data security |
-| [api_design.md](api_design.md) | The REST API's endpoints, token authentication, serializers, the approval signal design, and the API test plan |
-| [failure_handling.md](failure_handling.md) | Defensive coding: what happens when things go wrong, and how the system recovers |
+| **Visitor** | Browse and search approved articles, publications, journalists and newsletters; register as a reader, journalist or editor |
+| **Reader** | Everything a visitor can, plus follow publications and journalists, see a personal feed, and receive an email when a followed source publishes |
+| **Journalist** | Write, edit and delete their own articles (independent or for a publication they belong to); build newsletters from approved articles and email them to followers |
+| **Editor** | Register on the site; create publications and choose their editors and journalists; review the queue of drafts for their publications (and independent articles), approve them, edit or delete them; edit newsletters; see the approval log |
+| **Site operator** | Oversight in the Django admin site. No everyday task needs it: every role registers, and every publication is run, on the website |
 
-## Diagrams
+- **Approval workflow with a custom signal**: `Article.approve()` saves the
+  approval in a locked database transaction and, only once it has been
+  committed, sends the `article_approved` signal. Its two receivers:
+  - email each subscribed reader **once**, even if they follow both the
+    journalist and the publication
+  - `POST` the article to `/api/approved/` with the `requests` module,
+    using the editor's API token. A failure is logged and the approval
+    still stands
+- **Roles, groups and permissions**: Readers, Journalists and Editors
+  groups are created by data migrations, and registering puts each user in
+  their role's group. A custom `approve_article` permission belongs to
+  Editors only, so journalists can never approve their own work
+- **Publications run by their editors**: an editor creates a publication
+  (becoming its first editor), chooses its editors and journalists, and
+  can delete it while it has no articles. Editors can only manage their
+  own publications
+- **Three layers of access checks** on every page and endpoint: logged in,
+  the right role, and the right article (a journalist's own; an editor's
+  publications)
+- **A REST API** with token authentication, built with Django REST
+  Framework: articles (including each reader's subscribed articles),
+  approval, newsletters, publications and the caller's profile
+- **The "None" rule**: role-specific data (a reader's subscriptions, a
+  journalist's articles and newsletters) is `None` for users whose role it
+  doesn't apply to, and readers' subscriptions are cleared if their role
+  changes
+- **Password reset by email**, with links that expire after 30 minutes
+- **MariaDB** database in third normal form, a Bootstrap 5 front end, and
+  **138 unit tests**
 
-| Diagram | Shows |
+## Built with
+
+Python 3.12+ · Django 6 · Django REST Framework · MariaDB (through
+`mysqlclient`) · requests · python-dotenv · Bootstrap 5 · flake8
+
+## Project structure
+
+```
+truth_reckoning_task/
+├── Planning/                 Requirements, data model, UI layout, access
+│                             control and security, API design, failure
+│                             handling, diagrams and wireframes
+├── README.md
+├── requirements.txt
+├── .flake8
+├── .gitignore
+└── truth_reckoning/          Django project (contains manage.py)
+    ├── .env.example          Settings to copy into .env
+    ├── truth_reckoning/      Settings and top-level URLs
+    ├── templates/            base.html, form field, 403 / 404 / 500 pages
+    └── news/                 The app
+        ├── models.py         User, Publisher, Article, Newsletter,
+        │                     ApprovalLog
+        ├── signals.py        article_approved and its two receivers
+        ├── emails.py         Finding subscribers and sending email
+        ├── permissions.py    Which articles and newsletters a user may
+        │                     change (shared by the website and the API)
+        ├── account_views.py  Register, log in/out, password reset
+        ├── views.py          Reading, following, the reader's feed
+        ├── journalist_views.py  Dashboard, articles, newsletters
+        ├── editor_views.py   Review queue, approval, approval log
+        ├── publisher_views.py  Creating and editing publications and
+        │                     choosing their staff
+        ├── serializers.py    API: how each model looks as JSON
+        ├── api_views.py      API endpoints
+        ├── api_permissions.py  API access rules
+        ├── api_urls.py       API URLs (/api/)
+        ├── management/commands/seed_demo.py  Sample data
+        ├── forms.py, admin.py, context_processors.py, apps.py
+        ├── migrations/       Including 0002_create_groups.py and
+        │                     0003_editors_manage_publications.py
+        ├── templates/        accounts/ and news/ pages, emails
+        ├── static/           news/css/styles.css
+        └── tests/            138 unit tests
+```
+
+## Setup
+
+These steps are for macOS with [Homebrew](https://brew.sh). On Linux or
+Windows, install MariaDB and the MySQL client libraries the usual way for
+your system.
+
+### 1. Install MariaDB and create the database
+
+```
+brew install mariadb
+brew services start mariadb
+sudo mariadb
+```
+
+In the MariaDB prompt (choose your own password):
+
+```sql
+CREATE DATABASE truth_reckoning CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'truth_reckoning_user'@'localhost' IDENTIFIED BY 'choose-a-password';
+GRANT ALL PRIVILEGES ON truth_reckoning.* TO 'truth_reckoning_user'@'localhost';
+GRANT ALL PRIVILEGES ON test_truth_reckoning.* TO 'truth_reckoning_user'@'localhost';
+EXIT;
+```
+
+The last grant lets Django create its temporary test database.
+
+### 2. Create a virtual environment and install the requirements
+
+From the `truth_reckoning_task` folder:
+
+```
+python3 -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+brew install mysql-client pkg-config
+export PKG_CONFIG_PATH="$(brew --prefix)/opt/mysql-client/lib/pkgconfig"
+pip install -r requirements.txt
+```
+
+`mysql-client` and `pkg-config` are needed to build `mysqlclient`, the
+package Django uses to talk to MariaDB.
+
+### 3. Add your settings
+
+```
+cd truth_reckoning
+cp .env.example .env
+```
+
+Edit `.env`: set `DB_PASSWORD` to the password from step 1, and
+`DJANGO_SECRET_KEY` to a new key, which you can generate with:
+
+```
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+
+`SITE_URL` must match the address the server runs on
+(`http://127.0.0.1:8000` by default), because the approval signal posts to
+`SITE_URL/api/approved/`. `.env` holds secrets and is never committed (it
+is in `.gitignore`).
+
+### 4. Build the database and run the site
+
+```
+python manage.py migrate
+python manage.py seed_demo         # optional sample data
+python manage.py runserver
+```
+
+- Site: http://127.0.0.1:8000/
+- Admin site: http://127.0.0.1:8000/admin/
+- API: http://127.0.0.1:8000/api/
+
+`migrate` also creates the **Readers**, **Journalists** and **Editors**
+groups and their permissions. A superuser (`python manage.py
+createsuperuser`) is only needed if you want to look at the data in the
+admin site.
+
+## Trying it out
+
+Everything below happens on the website; nothing needs the admin site.
+
+### From scratch
+
+1. **Register as an Editor.** You land on the Review queue, which explains
+   that you don't edit any publications yet.
+2. **Publications → + New publication.** Give it a name and description.
+   You're always one of its editors; tick other editors and the journalists
+   who write for it (register a journalist first, in a private window, to
+   have one to tick).
+3. **Register as a Journalist** (who you ticked in step 2). **+ New
+   article** offers your publication, or Independent. Submit an article.
+4. **Register as a Reader** and follow that journalist or publication.
+5. **As the editor**, open the **Review queue**, review the article and
+   click **Approve and publish**.
+6. **In the Terminal** running the server: one email for each subscriber,
+   and a line `"POST /api/approved/ HTTP/1.1" 201`, the signal logging the
+   approval through the API. The **Approval log** lists it, and it appears
+   in the reader's **My feed**.
+
+Development prints emails in the Terminal; to send real email, set the
+`EMAIL_*` values in `.env` (see `.env.example`). **Forgot password?** on
+the login page prints its reset link in the Terminal too.
+
+### With the demo data
+
+`seed_demo` creates two publications, seven users and some articles and
+drafts. Every demo user's password is `TruthDemo-2026!`.
+
+| Username | Role |
 |---|---|
-| [Data model](diagrams/data_model.pdf) | Every table, its columns, and how the tables link |
-| [Approval sequence](diagrams/approval_sequence.pdf) | An editor approving an article: the signal, the subscriber emails and the POST to `/api/approved/` |
-| [Site map](diagrams/site_map.pdf) | Every page and how they link, color-coded by role |
-| [Wireframes](wireframes/) | Layout sketches of six key pages |
+| `ed_gazette` | Editor, Fox Valley Gazette |
+| `ed_ledger` | Editor, Daily Ledger |
+| `maya` | Journalist, Fox Valley Gazette |
+| `sam` | Journalist, Daily Ledger |
+| `riley` | Independent journalist |
+| `ann` | Reader, follows maya |
+| `ben` | Reader, follows the Fox Valley Gazette |
+
+Log in as `maya` and write a Gazette article; as `ed_gazette`, approve it
+(`ann` and `ben` are emailed). On the Gazette's page, `ed_gazette` sees
+**Edit details and staff**: add `riley` as a journalist, and Riley can
+then write for the Gazette.
+
+## The REST API
+
+Base URL: http://127.0.0.1:8000/api/. Get a token, then send it in an
+`Authorization: Token <key>` header with every request. In a browser, the
+website's login also works, and DRF shows each endpoint as a page.
+
+| Method | Endpoint | Who |
+|---|---|---|
+| POST | `token/` | Anyone with an account (send `username` and `password`) |
+| GET | `articles/` | All roles: approved articles; filter with `?publisher=ID` or `?journalist=ID` |
+| GET | `articles/subscribed/` | Readers: approved articles from what they follow |
+| GET | `articles/{id}/` | All roles (drafts: their journalist and editors in scope) |
+| POST | `articles/` | Journalists |
+| PUT, PATCH, DELETE | `articles/{id}/` | The article's journalist; editors in scope |
+| POST | `articles/{id}/approve/` | Editors in scope (409 if already approved) |
+| GET, POST | `approved/` | Editors (the approval log; written by the signal) |
+| GET, POST | `newsletters/` | Read: all roles; create: journalists |
+| GET, PUT, PATCH, DELETE | `newsletters/{id}/` | Read: all; change: its journalist and editors |
+| GET | `publishers/`, `publishers/{id}/` | All roles |
+| GET | `users/me/` | All roles: own profile; fields that don't apply to the role are `null` |
+
+Responses: 401 without a valid token, 403 for the wrong role or an article
+outside the caller's scope, 400 for invalid data, 404 for an article the
+caller may not see. The full design is in
+[Planning/api_design.md](Planning/api_design.md).
+
+Example with `curl`:
+
+```
+curl -X POST http://127.0.0.1:8000/api/token/ \
+     -d 'username=maya' -d 'password=TruthDemo-2026!'
+curl http://127.0.0.1:8000/api/articles/ \
+     -H "Authorization: Token <the token from above>"
+```
+
+## Running the tests
+
+From the folder with `manage.py`:
+
+```
+python manage.py test news
+```
+
+The 138 tests cover the models and role rules, registration and login,
+reading and following, journalists' and editors' pages, publication
+management, the approval signal,
+every API endpoint with each role (successes and refusals), and the demo
+data command. Emails go to Django's test outbox and the signal's `requests`
+call is replaced with a mock, so the tests need no network.
+
+| File | Tests |
+|---|---|
+| `test_models.py` | Roles and groups, the "None" rule, article rules |
+| `test_accounts.py` | Registration for every role, login, logout, password reset |
+| `test_reading.py` | Browsing, visibility of drafts, following, the feed |
+| `test_journalist.py` | Articles and newsletters on the website |
+| `test_publishers.py` | Creating and editing publications, choosing staff, deleting |
+| `test_approval.py` | Review queue, approval, the signal, `/api/approved/` |
+| `test_api.py` | Tokens, articles, subscriptions, approval, newsletters, publications, profiles |
+| `test_seed.py` | The `seed_demo` command |
+
+Code style is checked with flake8 (PEP 8, settings in `.flake8`), from the
+`truth_reckoning_task` folder:
+
+```
+flake8
+```
+
+## Planning
+
+The [Planning](Planning/) folder holds the design, written before the
+code: [requirements](Planning/requirements.md),
+[data model](Planning/data_model.md) (normalised to third normal form),
+[UI layout](Planning/ui_layout.md) with wireframes,
+[access control and security](Planning/access_control_and_security.md),
+[API design](Planning/api_design.md) and
+[failure handling](Planning/failure_handling.md), with diagrams of the
+data model, the site map and the approval sequence.
