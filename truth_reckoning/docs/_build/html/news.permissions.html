@@ -1,0 +1,240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.permissions module &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="news.publisher_views module" href="news.publisher_views.html" />
+    <link rel="prev" title="news.models module" href="news.models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">news</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="news.html">news package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="news.html#subpackages">Subpackages</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="news.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="news.account_urls.html">news.account_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.account_views.html">news.account_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.admin.html">news.admin module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_permissions.html">news.api_permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_urls.html">news.api_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_views.html">news.api_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.apps.html">news.apps module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.context_processors.html">news.context_processors module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.editor_views.html">news.editor_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.emails.html">news.emails module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.forms.html">news.forms module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.journalist_views.html">news.journalist_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.models.html">news.models module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">news.permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.publisher_views.html">news.publisher_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.serializers.html">news.serializers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.signals.html">news.signals module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.urls.html">news.urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.views.html">news.views module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#module-news">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">news</a></li>
+          <li class="breadcrumb-item"><a href="news.html">news package</a></li>
+      <li class="breadcrumb-item active">news.permissions module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/news.permissions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.permissions">
+<span id="news-permissions-module"></span><h1>news.permissions module<a class="headerlink" href="#module-news.permissions" title="Link to this heading"></a></h1>
+<p>Scope rules: WHICH articles, newsletters and publications a user may
+change.</p>
+<p>Django permissions say what kind of thing a user may do (e.g. change
+articles). These functions add the third layer from
+Planning/access_control_and_security.md: whose articles. The website views
+and the API both use them, so the rules live in one place.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.permissions.needs">
+<span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">needs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#needs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.needs" title="Link to this definition"></a></dt>
+<dd><p>Decorator for website views: the user must be logged in (else they
+are sent to the login page) AND have the permission (else 403).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>codename</strong> (<em>str</em>) – The permission’s codename, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;add_article&quot;</span></code>
+(checked as <code class="docutils literal notranslate"><span class="pre">news.add_article</span></code>)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A decorator to put on a view function</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>function</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.permissions.articles_editable_by">
+<span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">articles_editable_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#articles_editable_by"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.articles_editable_by" title="Link to this definition"></a></dt>
+<dd><p>Articles a user may edit or delete.</p>
+<p>Journalists: their own. Editors: their publications’ articles plus
+independent ones. Everyone else: none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.User</span></code> or AnonymousUser) – Any user, including an anonymous visitor</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The articles the user may change</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QuerySet of <code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.Article</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.permissions.newsletters_editable_by">
+<span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">newsletters_editable_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#newsletters_editable_by"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.newsletters_editable_by" title="Link to this definition"></a></dt>
+<dd><p>Newsletters a user may edit or delete.</p>
+<p>Journalists: their own. Editors: any (FR-29). Everyone else: none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.User</span></code> or AnonymousUser) – Any user, including an anonymous visitor</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The newsletters the user may change</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QuerySet of <code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.Newsletter</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.permissions.publishers_editable_by">
+<span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">publishers_editable_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#publishers_editable_by"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.publishers_editable_by" title="Link to this definition"></a></dt>
+<dd><p>Publications a user may edit, staff or delete: an editor’s own
+publications (the ones they are an editor of). Everyone else: none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.User</span></code> or AnonymousUser) – Any user, including an anonymous visitor</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The publications the user may manage</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>QuerySet of <code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.Publisher</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.permissions.can_edit_article">
+<span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">can_edit_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#can_edit_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.can_edit_article" title="Link to this definition"></a></dt>
+<dd><p>Check whether a user may edit or delete an article.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.User</span></code> or AnonymousUser) – Any user, including an anonymous visitor</p></li>
+<li><p><strong>article</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">news.models.Article</span></code>) – The article</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the user may change the article</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="news.models.html" class="btn btn-neutral float-left" title="news.models module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news.publisher_views.html" class="btn btn-neutral float-right" title="news.publisher_views module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

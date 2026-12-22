@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.permissions &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">news</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.permissions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.permissions</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Scope rules: WHICH articles, newsletters and publications a user may</span>
+<span class="sd">change.</span>
+
+<span class="sd">Django permissions say what kind of thing a user may do (e.g. change</span>
+<span class="sd">articles). These functions add the third layer from</span>
+<span class="sd">Planning/access_control_and_security.md: whose articles. The website views</span>
+<span class="sd">and the API both use them, so the rules live in one place.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.decorators</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_required</span><span class="p">,</span> <span class="n">permission_required</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span><span class="p">,</span> <span class="n">Newsletter</span><span class="p">,</span> <span class="n">Publisher</span>
+
+
+<div class="viewcode-block" id="needs">
+<a class="viewcode-back" href="../../news.permissions.html#news.permissions.needs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">needs</span><span class="p">(</span><span class="n">codename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Decorator for website views: the user must be logged in (else they</span>
+<span class="sd">    are sent to the login page) AND have the permission (else 403).</span>
+
+<span class="sd">    :param codename: The permission's codename, e.g. ``"add_article"``</span>
+<span class="sd">        (checked as ``news.add_article``)</span>
+<span class="sd">    :type codename: str</span>
+<span class="sd">    :returns: A decorator to put on a view function</span>
+<span class="sd">    :rtype: function</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">view</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">login_required</span><span class="p">(</span>
+            <span class="n">permission_required</span><span class="p">(</span><span class="sa">f</span><span class="s2">"news.</span><span class="si">{</span><span class="n">codename</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                                <span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)(</span><span class="n">view</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">decorator</span></div>
+
+
+
+<div class="viewcode-block" id="articles_editable_by">
+<a class="viewcode-back" href="../../news.permissions.html#news.permissions.articles_editable_by">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">articles_editable_by</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Articles a user may edit or delete.</span>
+
+<span class="sd">    Journalists: their own. Editors: their publications' articles plus</span>
+<span class="sd">    independent ones. Everyone else: none.</span>
+
+<span class="sd">    :param user: Any user, including an anonymous visitor</span>
+<span class="sd">    :type user: :class:`news.models.User` or AnonymousUser</span>
+<span class="sd">    :returns: The articles the user may change</span>
+<span class="sd">    :rtype: QuerySet of :class:`news.models.Article`</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">none</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_journalist</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">author</span><span class="o">=</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_editor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">in_editor_scope</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">none</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="newsletters_editable_by">
+<a class="viewcode-back" href="../../news.permissions.html#news.permissions.newsletters_editable_by">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">newsletters_editable_by</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Newsletters a user may edit or delete.</span>
+
+<span class="sd">    Journalists: their own. Editors: any (FR-29). Everyone else: none.</span>
+
+<span class="sd">    :param user: Any user, including an anonymous visitor</span>
+<span class="sd">    :type user: :class:`news.models.User` or AnonymousUser</span>
+<span class="sd">    :returns: The newsletters the user may change</span>
+<span class="sd">    :rtype: QuerySet of :class:`news.models.Newsletter`</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">none</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_journalist</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">author</span><span class="o">=</span><span class="n">user</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">is_editor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">none</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="publishers_editable_by">
+<a class="viewcode-back" href="../../news.permissions.html#news.permissions.publishers_editable_by">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">publishers_editable_by</span><span class="p">(</span><span class="n">user</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Publications a user may edit, staff or delete: an editor's own</span>
+<span class="sd">    publications (the ones they are an editor of). Everyone else: none.</span>
+
+<span class="sd">    :param user: Any user, including an anonymous visitor</span>
+<span class="sd">    :type user: :class:`news.models.User` or AnonymousUser</span>
+<span class="sd">    :returns: The publications the user may manage</span>
+<span class="sd">    :rtype: QuerySet of :class:`news.models.Publisher`</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">user</span><span class="o">.</span><span class="n">is_editor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Publisher</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">none</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">Publisher</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">editors</span><span class="o">=</span><span class="n">user</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="can_edit_article">
+<a class="viewcode-back" href="../../news.permissions.html#news.permissions.can_edit_article">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">can_edit_article</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">article</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check whether a user may edit or delete an article.</span>
+
+<span class="sd">    :param user: Any user, including an anonymous visitor</span>
+<span class="sd">    :type user: :class:`news.models.User` or AnonymousUser</span>
+<span class="sd">    :param article: The article</span>
+<span class="sd">    :type article: :class:`news.models.Article`</span>
+<span class="sd">    :returns: True if the user may change the article</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">articles_editable_by</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

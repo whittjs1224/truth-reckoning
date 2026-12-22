@@ -1,0 +1,284 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.api_permissions module &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="news.api_urls module" href="news.api_urls.html" />
+    <link rel="prev" title="news.admin module" href="news.admin.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">news</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="news.html">news package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="news.html#subpackages">Subpackages</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="news.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="news.account_urls.html">news.account_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.account_views.html">news.account_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.admin.html">news.admin module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">news.api_permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_urls.html">news.api_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_views.html">news.api_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.apps.html">news.apps module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.context_processors.html">news.context_processors module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.editor_views.html">news.editor_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.emails.html">news.emails module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.forms.html">news.forms module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.journalist_views.html">news.journalist_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.models.html">news.models module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.permissions.html">news.permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.publisher_views.html">news.publisher_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.serializers.html">news.serializers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.signals.html">news.signals module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.urls.html">news.urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.views.html">news.views module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#module-news">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">news</a></li>
+          <li class="breadcrumb-item"><a href="news.html">news package</a></li>
+      <li class="breadcrumb-item active">news.api_permissions module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/news.api_permissions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.api_permissions">
+<span id="news-api-permissions-module"></span><h1>news.api_permissions module<a class="headerlink" href="#module-news.api_permissions" title="Link to this heading"></a></h1>
+<p>Permission classes for the REST API.</p>
+<p>Together with IsAuthenticated (the default for every endpoint) they give
+the API the same three layers as the website
+(Planning/access_control_and_security.md):</p>
+<ol class="arabic simple">
+<li><p>Logged in ……………… IsAuthenticated          -&gt; 401</p></li>
+<li><p>The right role …………. RoleRules, IsReader, … -&gt; 403</p></li>
+<li><p>The right article/newsletter ArticleScope, …        -&gt; 403</p></li>
+</ol>
+<p>The role layer checks both the user’s role and the Django permission
+their group grants (migration 0002_create_groups), so a superuser
+without a newsroom role can’t write articles either.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.Rule">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">Rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">roles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">permission</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#Rule"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.Rule" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></p>
+<p>Who may perform one viewset action.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.Rule.roles">
+<span class="sig-name descname"><span class="pre">roles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><a class="headerlink" href="#news.api_permissions.Rule.roles" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.Rule.permission">
+<span class="sig-name descname"><span class="pre">permission</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#news.api_permissions.Rule.permission" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.Rule.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#news.api_permissions.Rule.message" title="Link to this definition"></a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.RoleRules">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">RoleRules</span></span><a class="reference internal" href="_modules/news/api_permissions.html#RoleRules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.RoleRules" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>The role layer for viewsets.</p>
+<p>A viewset lists its rules per action, for example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">role_rules</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"create"</span><span class="p">:</span> <span class="n">Rule</span><span class="p">((</span><span class="s2">"journalist"</span><span class="p">,),</span> <span class="s2">"news.add_article"</span><span class="p">,</span>
+                             <span class="s2">"Only journalists can create articles."</span><span class="p">)}</span>
+</pre></div>
+</div>
+<p>Actions without a rule (list, retrieve) are open to any logged-in user.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> – The 403 message; set to the failing rule’s message</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.RoleRules.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&quot;Your</span> <span class="pre">role</span> <span class="pre">can't</span> <span class="pre">do</span> <span class="pre">this.&quot;</span></span><a class="headerlink" href="#news.api_permissions.RoleRules.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_permissions.RoleRules.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#RoleRules.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.RoleRules.has_permission" title="Link to this definition"></a></dt>
+<dd><p>True if the action has no rule, or the user meets it.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.IsReader">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">IsReader</span></span><a class="reference internal" href="_modules/news/api_permissions.html#IsReader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.IsReader" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Readers only.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.IsReader.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Only</span> <span class="pre">readers</span> <span class="pre">have</span> <span class="pre">subscriptions.'</span></span><a class="headerlink" href="#news.api_permissions.IsReader.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_permissions.IsReader.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#IsReader.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.IsReader.has_permission" title="Link to this definition"></a></dt>
+<dd><p>True if the user’s role is Reader.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.IsEditor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">IsEditor</span></span><a class="reference internal" href="_modules/news/api_permissions.html#IsEditor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.IsEditor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Editors only.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.IsEditor.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Only</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">use</span> <span class="pre">this</span> <span class="pre">endpoint.'</span></span><a class="headerlink" href="#news.api_permissions.IsEditor.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_permissions.IsEditor.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#IsEditor.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.IsEditor.has_permission" title="Link to this definition"></a></dt>
+<dd><p>True if the user’s role is Editor.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.ArticleScope">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">ArticleScope</span></span><a class="reference internal" href="_modules/news/api_permissions.html#ArticleScope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.ArticleScope" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>The scope layer for articles: which article, not just which kind of
+action.</p>
+<p>Changing or deleting: the article’s journalist, or an editor of its
+publication (independent articles: any editor).
+Approving: an editor whose scope includes the article.
+Reading is decided by the queryset, so it always passes here.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.ArticleScope.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'You</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">change</span> <span class="pre">your</span> <span class="pre">own</span> <span class="pre">articles,</span> <span class="pre">or,</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">editor,</span> <span class="pre">articles</span> <span class="pre">in</span> <span class="pre">your</span> <span class="pre">publications.'</span></span><a class="headerlink" href="#news.api_permissions.ArticleScope.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_permissions.ArticleScope.has_object_permission">
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#ArticleScope.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.ArticleScope.has_object_permission" title="Link to this definition"></a></dt>
+<dd><p>True if the user may perform this action on this article.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_permissions.NewsletterScope">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_permissions.</span></span><span class="sig-name descname"><span class="pre">NewsletterScope</span></span><a class="reference internal" href="_modules/news/api_permissions.html#NewsletterScope"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.NewsletterScope" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>The scope layer for newsletters: journalists change their own;
+editors may change any.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_permissions.NewsletterScope.message">
+<span class="sig-name descname"><span class="pre">message</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'You</span> <span class="pre">can</span> <span class="pre">only</span> <span class="pre">change</span> <span class="pre">your</span> <span class="pre">own</span> <span class="pre">newsletters.'</span></span><a class="headerlink" href="#news.api_permissions.NewsletterScope.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_permissions.NewsletterScope.has_object_permission">
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_permissions.html#NewsletterScope.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_permissions.NewsletterScope.has_object_permission" title="Link to this definition"></a></dt>
+<dd><p>True if the user may change or delete this newsletter.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="news.admin.html" class="btn btn-neutral float-left" title="news.admin module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news.api_urls.html" class="btn btn-neutral float-right" title="news.api_urls module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
