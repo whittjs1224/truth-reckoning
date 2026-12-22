@@ -1,0 +1,55 @@
+# Docker Compose file for Truth Reckoning: the Django app plus MariaDB.
+#
+#     docker compose up --build     build and start (http://localhost:8000)
+#     docker compose down           stop
+#     docker compose down -v        stop and delete the database
+#
+# No .env file is needed: the values below have demo defaults. To use
+# your own, put them in a .env file next to this one (see .env.example).
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-truth_reckoning}
+      MARIADB_USER: ${DB_USER:-truth_reckoning_user}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-docker-demo-db-password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-docker-demo-root-password}
+    volumes:
+      - db_data:/var/lib/mysql
+      # Lets the app's user also create the test database (for the tests)
+      - ./docker/mariadb-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    # Wait for the database, build its tables, add the demo data, then
+    # start the server on all addresses so it can be reached from outside
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py seed_demo &&
+             python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-docker-demo-secret-key-not-for-production}
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-*}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000,https://*.cloudshell.dev}
+      # The approval signal posts to the app's own API inside the container
+      SITE_URL: http://127.0.0.1:8000
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-truth_reckoning}
+      DB_USER: ${DB_USER:-truth_reckoning_user}
+      DB_PASSWORD: ${DB_PASSWORD:-docker-demo-db-password}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
