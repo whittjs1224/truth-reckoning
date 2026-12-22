@@ -1,0 +1,13 @@
+# Keep secrets, local environments and generated files out of the image
+.git
+.gitignore
+**/.env
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+**/logs/
+truth_reckoning/staticfiles/
+truth_reckoning/docs/_build/
+Planning/
+.DS_Store
