@@ -1,5 +1,10 @@
 """Database models for Truth Reckoning.
 
+The app's data: :class:`User` (with a reader, journalist or editor role),
+:class:`Publisher`, :class:`Article`, :class:`Newsletter` and
+:class:`ApprovalLog`. :class:`ArticleQuerySet` holds the article queries
+each role needs.
+
 See Planning/data_model.md for the design and normalisation.
 """
 
@@ -89,22 +94,37 @@ class User(AbstractUser):
     # ---- role-specific data: None when it doesn't apply ------------------
     # (Planning/requirements.md, section 6)
     def get_subscribed_publishers(self):
-        """A reader's subscribed publications; None for other roles."""
+        """A reader's subscribed publications.
+
+        :returns: The publications, or None if the user isn't a reader
+        :rtype: QuerySet of :class:`Publisher` or None
+        """
         return self.subscribed_publishers.all() if self.is_reader else None
 
     def get_subscribed_journalists(self):
-        """A reader's subscribed journalists; None for other roles."""
+        """A reader's subscribed journalists.
+
+        :returns: The journalists, or None if the user isn't a reader
+        :rtype: QuerySet of :class:`User` or None
+        """
         return self.subscribed_journalists.all() if self.is_reader else None
 
     def get_independent_articles(self):
-        """A journalist's articles published without a publication;
-        None for other roles."""
+        """A journalist's articles that have no publication.
+
+        :returns: The articles, or None if the user isn't a journalist
+        :rtype: QuerySet of :class:`Article` or None
+        """
         if not self.is_journalist:
             return None
         return self.articles.filter(publisher__isnull=True)
 
     def get_newsletters(self):
-        """A journalist's newsletters; None for other roles."""
+        """A journalist's newsletters.
+
+        :returns: The newsletters, or None if the user isn't a journalist
+        :rtype: QuerySet of :class:`Newsletter` or None
+        """
         return self.newsletters.all() if self.is_journalist else None
 
 
@@ -158,20 +178,38 @@ class ArticleQuerySet(models.QuerySet):
 
     def in_editor_scope(self, editor):
         """Articles an editor is responsible for: their publications'
-        articles plus independent ones."""
+        articles plus independent ones.
+
+        :param editor: The editor
+        :type editor: :class:`User`
+        :returns: The articles in the editor's scope
+        :rtype: :class:`ArticleQuerySet`
+        """
         return self.filter(
             Q(publisher__editors=editor) | Q(publisher__isnull=True)
         ).distinct()
 
     def for_review(self, editor):
         """An editor's review queue: unapproved articles in their scope,
-        oldest first."""
+        oldest first.
+
+        :param editor: The editor
+        :type editor: :class:`User`
+        :returns: The articles waiting for review
+        :rtype: :class:`ArticleQuerySet`
+        """
         return (self.in_editor_scope(editor).filter(approved=False)
                 .order_by("created_at"))
 
     def subscribed_for(self, reader):
         """Approved articles from a reader's subscribed publications OR
-        journalists."""
+        journalists.
+
+        :param reader: The reader
+        :type reader: :class:`User`
+        :returns: The reader's feed, each article once
+        :rtype: :class:`ArticleQuerySet`
+        """
         return self.approved().filter(
             Q(publisher__in=reader.subscribed_publishers.all())
             | Q(author__in=reader.subscribed_journalists.all())
@@ -179,7 +217,13 @@ class ArticleQuerySet(models.QuerySet):
 
     def visible_to(self, user):
         """What a user may open: approved articles, plus a journalist's
-        own and an editor's in-scope unapproved articles."""
+        own and an editor's in-scope unapproved articles.
+
+        :param user: Any user, including an anonymous visitor
+        :type user: :class:`User` or AnonymousUser
+        :returns: The articles the user may see
+        :rtype: :class:`ArticleQuerySet`
+        """
         condition = Q(approved=True)
         if user.is_authenticated and user.is_journalist:
             condition |= Q(author=user)
@@ -253,16 +297,18 @@ class Article(models.Model):
         """Approve the article and announce it.
 
         The approval is saved in a transaction. Only after it has been
-        committed is the `article_approved` signal sent, so subscribers are
-        never emailed about an approval that was rolled back. The signal's
-        receivers (news/signals.py) email the subscribers and POST the
-        article to /api/approved/.
+        committed is the ``article_approved`` signal sent, so subscribers
+        are never emailed about an approval that was rolled back. The
+        signal's receivers (:mod:`news.signals`) email the subscribers and
+        POST the article to ``/api/approved/``.
 
-        Returns a dict of what the receivers reported, e.g.
-        {"email_subscribers": 42, "log_to_api": True}. It is filled in when
-        the transaction commits (straight away in normal use).
-
-        Raises AlreadyApproved if the article is already approved.
+        :param editor: The editor approving the article
+        :type editor: :class:`User`
+        :raises AlreadyApproved: If the article is already approved
+        :returns: What the receivers reported, e.g.
+            ``{"email_subscribers": 42, "log_to_api": True}``. Filled in
+            when the transaction commits (straight away in normal use)
+        :rtype: dict
         """
         from .signals import announce_approval    # avoids a circular import
 
@@ -283,7 +329,11 @@ class Article(models.Model):
         return results
 
     def clean(self):
-        """The author must be a journalist who belongs to the publication."""
+        """Check the author is a journalist who belongs to the publication.
+
+        :raises django.core.exceptions.ValidationError: If the author isn't
+            a journalist, or doesn't write for the chosen publication
+        """
         if self.author_id is None:
             return
         if not self.author.is_journalist:
