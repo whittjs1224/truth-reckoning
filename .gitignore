@@ -1,19 +1,142 @@
-# Virtual environment
-venv/
+# .gitignore for Truth Reckoning
+# Based on the Django .gitignore supplied with the course, merged with the
+# project's own rules. Generated Sphinx documentation (docs/_build) is
+# deliberately NOT ignored: the brief requires it to be committed.
 
-# Python cache files
-__pycache__/
-*.pyc
-
+# ------------------------------------------------------------------
 # Secrets: never commit
+# ------------------------------------------------------------------
 .env
 
-# Generated files
-/truth_reckoning/staticfiles/
-logs/
+# ------------------------------------------------------------------
+# Django
+# ------------------------------------------------------------------
 *.log
+*.pot
+*.pyc
+__pycache__/
 db.sqlite3
+media/
+logs/
+/truth_reckoning/staticfiles/
 
-# Editor and macOS files
-.vscode/
+# Backup files
+*.bak
+
+# ------------------------------------------------------------------
+# Python
+# ------------------------------------------------------------------
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery
+celerybeat-schedule.*
+
+# SageMath parsed files
+*.sage.py
+
+# mypy
+.mypy_cache/
+
+# mkdocs documentation
+/site
+
+# ------------------------------------------------------------------
+# Virtual environments
+# ------------------------------------------------------------------
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------
+# Editors and operating systems
+# ------------------------------------------------------------------
+# PyCharm / IntelliJ (user-specific)
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/aws.xml
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+*.iws
+out/
+atlassian-ide-plugin.xml
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+sftp-config.json
+Package Control.last-run
+Package Control.ca-list
+Package Control.ca-bundle
+Package Control.system-ca-bundle
+GitHub.sublime-settings
+
+# Visual Studio Code (keep shared settings, ignore the rest)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history
+
+# macOS
 .DS_Store
