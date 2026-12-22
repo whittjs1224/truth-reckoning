@@ -32,10 +32,14 @@ class Rule(NamedTuple):
 class RoleRules(BasePermission):
     """The role layer for viewsets.
 
-    A viewset lists its rules per action, e.g.
+    A viewset lists its rules per action, for example::
+
         role_rules = {"create": Rule(("journalist",), "news.add_article",
                                      "Only journalists can create articles.")}
+
     Actions without a rule (list, retrieve) are open to any logged-in user.
+
+    :ivar message: The 403 message; set to the failing rule's message
     """
 
     message = "Your role can't do this."
