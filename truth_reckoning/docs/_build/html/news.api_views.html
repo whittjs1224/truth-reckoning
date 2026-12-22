@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.api_views module &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="news.apps module" href="news.apps.html" />
+    <link rel="prev" title="news.api_urls module" href="news.api_urls.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">news</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="news.html">news package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="news.html#subpackages">Subpackages</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="news.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="news.account_urls.html">news.account_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.account_views.html">news.account_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.admin.html">news.admin module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_permissions.html">news.api_permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_urls.html">news.api_urls module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">news.api_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.apps.html">news.apps module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.context_processors.html">news.context_processors module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.editor_views.html">news.editor_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.emails.html">news.emails module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.forms.html">news.forms module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.journalist_views.html">news.journalist_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.models.html">news.models module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.permissions.html">news.permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.publisher_views.html">news.publisher_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.serializers.html">news.serializers module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.signals.html">news.signals module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.urls.html">news.urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.views.html">news.views module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#module-news">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">news</a></li>
+          <li class="breadcrumb-item"><a href="news.html">news package</a></li>
+      <li class="breadcrumb-item active">news.api_views module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/news.api_views.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.api_views">
+<span id="news-api-views-module"></span><h1>news.api_views module<a class="headerlink" href="#module-news.api_views" title="Link to this heading"></a></h1>
+<p>REST API views (Planning/api_design.md, section 4).</p>
+<p>Every endpoint needs a valid token (or a website login) by default;
+see REST_FRAMEWORK in settings.py. Who may do what is set by the
+permission classes in api_permissions.py.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">ArticleViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelViewSet</span></code></p>
+<p>Articles: the endpoints under <code class="docutils literal notranslate"><span class="pre">/api/articles/</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>GET    /api/articles/               approved articles (any role);
+                                    ?publisher=ID, ?journalist=ID
+GET    /api/articles/subscribed/    a reader's subscribed articles
+GET    /api/articles/{id}/          one article the caller may see
+POST   /api/articles/               create (journalists)
+PUT    /api/articles/{id}/          update (own journalist or
+PATCH                               editor in scope)
+DELETE /api/articles/{id}/          delete (same)
+POST   /api/articles/{id}/approve/  approve (editors in scope)
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.serializer_class">
+<span class="sig-name descname"><span class="pre">serializer_class</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.serializer_class" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="news.serializers.html#news.serializers.ArticleSerializer" title="news.serializers.ArticleSerializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArticleSerializer</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.permission_classes">
+<span class="sig-name descname"><span class="pre">permission_classes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'rest_framework.permissions.IsAuthenticated'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'news.api_permissions.RoleRules'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'news.api_permissions.ArticleScope'&gt;]</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.permission_classes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.lookup_value_regex">
+<span class="sig-name descname"><span class="pre">lookup_value_regex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\\d+'</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.lookup_value_regex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.role_rules">
+<span class="sig-name descname"><span class="pre">role_rules</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'approve':</span> <span class="pre">(('editor',),</span> <span class="pre">'news.approve_article',</span> <span class="pre">'Only</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">approve</span> <span class="pre">articles.'),</span> <span class="pre">'create':</span> <span class="pre">(('journalist',),</span> <span class="pre">'news.add_article',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">can</span> <span class="pre">create</span> <span class="pre">articles.'),</span> <span class="pre">'destroy':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.delete_article',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">delete</span> <span class="pre">articles.'),</span> <span class="pre">'partial_update':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.change_article',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">change</span> <span class="pre">articles.'),</span> <span class="pre">'update':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.change_article',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">change</span> <span class="pre">articles.')}</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.role_rules" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.get_queryset">
+<span class="sig-name descname"><span class="pre">get_queryset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet.get_queryset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet.get_queryset" title="Link to this definition"></a></dt>
+<dd><p>Which articles each action works on.</p>
+<p>Lists show approved articles only. Reading one article also allows
+the caller’s own drafts (journalists) or in-scope drafts
+(editors); anything else is a 404. Changing actions look at every
+article, so an out-of-scope one gets a clear 403 from ArticleScope
+rather than a 404.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.perform_create">
+<span class="sig-name descname"><span class="pre">perform_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet.perform_create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet.perform_create" title="Link to this definition"></a></dt>
+<dd><p>The caller is the author; new articles always start
+unapproved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.perform_update">
+<span class="sig-name descname"><span class="pre">perform_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet.perform_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet.perform_update" title="Link to this definition"></a></dt>
+<dd><p>A journalist’s edit of an approved article sends it back for
+review (as on the website). An editor’s edit keeps the approval.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.subscribed">
+<span class="sig-name descname"><span class="pre">subscribed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet.subscribed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet.subscribed" title="Link to this definition"></a></dt>
+<dd><p>GET /api/articles/subscribed/ - approved articles from the
+reader’s subscribed publications or journalists.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.approve">
+<span class="sig-name descname"><span class="pre">approve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ArticleViewSet.approve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ArticleViewSet.approve" title="Link to this definition"></a></dt>
+<dd><p>POST /api/articles/{id}/approve/ - approve the article.</p>
+<p>Uses the same Article.approve() as the website, so the
+article_approved signal emails subscribers and logs the approval
+at /api/approved/. 409 if it’s already approved.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.basename">
+<span class="sig-name descname"><span class="pre">basename</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.basename" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.detail" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ArticleViewSet.suffix">
+<span class="sig-name descname"><span class="pre">suffix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.ArticleViewSet.suffix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">NewsletterViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#NewsletterViewSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.NewsletterViewSet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelViewSet</span></code></p>
+<p>Newsletters.</p>
+<p>GET                /api/newsletters/, /api/newsletters/{id}/  any role
+POST               /api/newsletters/          journalists
+PUT, PATCH, DELETE /api/newsletters/{id}/     its journalist; editors</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.serializer_class">
+<span class="sig-name descname"><span class="pre">serializer_class</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.serializer_class" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="news.serializers.html#news.serializers.NewsletterSerializer" title="news.serializers.NewsletterSerializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">NewsletterSerializer</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.permission_classes">
+<span class="sig-name descname"><span class="pre">permission_classes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'rest_framework.permissions.IsAuthenticated'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'news.api_permissions.RoleRules'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'news.api_permissions.NewsletterScope'&gt;]</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.permission_classes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.lookup_value_regex">
+<span class="sig-name descname"><span class="pre">lookup_value_regex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\\d+'</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.lookup_value_regex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.role_rules">
+<span class="sig-name descname"><span class="pre">role_rules</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'create':</span> <span class="pre">(('journalist',),</span> <span class="pre">'news.add_newsletter',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">can</span> <span class="pre">create</span> <span class="pre">newsletters.'),</span> <span class="pre">'destroy':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.delete_newsletter',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">delete</span> <span class="pre">newsletters.'),</span> <span class="pre">'partial_update':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.change_newsletter',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">change</span> <span class="pre">newsletters.'),</span> <span class="pre">'update':</span> <span class="pre">(('journalist',</span> <span class="pre">'editor'),</span> <span class="pre">'news.change_newsletter',</span> <span class="pre">'Only</span> <span class="pre">journalists</span> <span class="pre">and</span> <span class="pre">editors</span> <span class="pre">can</span> <span class="pre">change</span> <span class="pre">newsletters.')}</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.role_rules" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.perform_create">
+<span class="sig-name descname"><span class="pre">perform_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#NewsletterViewSet.perform_create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.NewsletterViewSet.perform_create" title="Link to this definition"></a></dt>
+<dd><p>The caller is the newsletter’s author.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.basename">
+<span class="sig-name descname"><span class="pre">basename</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.basename" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.detail" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.NewsletterViewSet.suffix">
+<span class="sig-name descname"><span class="pre">suffix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.NewsletterViewSet.suffix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">PublisherViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#PublisherViewSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.PublisherViewSet" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ReadOnlyModelViewSet</span></code></p>
+<p>GET /api/publishers/ and /api/publishers/{id}/ - publications with
+their editors, journalists and number of approved articles.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.serializer_class">
+<span class="sig-name descname"><span class="pre">serializer_class</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.serializer_class" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="news.serializers.html#news.serializers.PublisherSerializer" title="news.serializers.PublisherSerializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublisherSerializer</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.lookup_value_regex">
+<span class="sig-name descname"><span class="pre">lookup_value_regex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\\d+'</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.lookup_value_regex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.basename">
+<span class="sig-name descname"><span class="pre">basename</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.basename" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.detail">
+<span class="sig-name descname"><span class="pre">detail</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.detail" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.PublisherViewSet.suffix">
+<span class="sig-name descname"><span class="pre">suffix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#news.api_views.PublisherViewSet.suffix" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_views.CurrentUser">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">CurrentUser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#CurrentUser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.CurrentUser" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">APIView</span></code></p>
+<p>GET /api/users/me/ - the caller’s own profile. Fields that don’t
+apply to their role are null.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.CurrentUser.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#CurrentUser.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.CurrentUser.get" title="Link to this definition"></a></dt>
+<dd><p>Return the caller’s profile.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.api_views.ApprovalLogListCreate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.api_views.</span></span><span class="sig-name descname"><span class="pre">ApprovalLogListCreate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ApprovalLogListCreate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ApprovalLogListCreate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ListCreateAPIView</span></code></p>
+<p>POST /api/approved/ - log an approved article (used by the
+article_approved signal). GET /api/approved/ - list the log.
+Editors only.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ApprovalLogListCreate.serializer_class">
+<span class="sig-name descname"><span class="pre">serializer_class</span></span><a class="headerlink" href="#news.api_views.ApprovalLogListCreate.serializer_class" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="news.serializers.html#news.serializers.ApprovalLogSerializer" title="news.serializers.ApprovalLogSerializer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ApprovalLogSerializer</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.api_views.ApprovalLogListCreate.permission_classes">
+<span class="sig-name descname"><span class="pre">permission_classes</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'rest_framework.permissions.IsAuthenticated'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'news.api_permissions.IsEditor'&gt;]</span></span><a class="headerlink" href="#news.api_views.ApprovalLogListCreate.permission_classes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.api_views.ApprovalLogListCreate.perform_create">
+<span class="sig-name descname"><span class="pre">perform_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">serializer</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/api_views.html#ApprovalLogListCreate.perform_create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.api_views.ApprovalLogListCreate.perform_create" title="Link to this definition"></a></dt>
+<dd><p>Record who approved it and copy the title at this moment.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="news.api_urls.html" class="btn btn-neutral float-left" title="news.api_urls module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news.apps.html" class="btn btn-neutral float-right" title="news.apps module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

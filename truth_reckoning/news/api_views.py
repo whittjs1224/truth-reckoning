@@ -41,17 +41,19 @@ def _id_filter(request, name):
 
 
 class ArticleViewSet(viewsets.ModelViewSet):
-    """Articles.
+    """Articles: the endpoints under ``/api/articles/``.
 
-    GET    /api/articles/               approved articles (any role);
-                                        ?publisher=ID, ?journalist=ID
-    GET    /api/articles/subscribed/    a reader's subscribed articles
-    GET    /api/articles/{id}/          one article the caller may see
-    POST   /api/articles/               create (journalists)
-    PUT    /api/articles/{id}/          update (own journalist or editor
-    PATCH                               in scope)
-    DELETE /api/articles/{id}/          delete (same)
-    POST   /api/articles/{id}/approve/  approve (editors in scope)
+    ::
+
+        GET    /api/articles/               approved articles (any role);
+                                            ?publisher=ID, ?journalist=ID
+        GET    /api/articles/subscribed/    a reader's subscribed articles
+        GET    /api/articles/{id}/          one article the caller may see
+        POST   /api/articles/               create (journalists)
+        PUT    /api/articles/{id}/          update (own journalist or
+        PATCH                               editor in scope)
+        DELETE /api/articles/{id}/          delete (same)
+        POST   /api/articles/{id}/approve/  approve (editors in scope)
     """
 
     serializer_class = ArticleSerializer

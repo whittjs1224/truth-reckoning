@@ -1,0 +1,234 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.emails &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">news</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.emails</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.emails</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Emails to readers.</span>
+
+<span class="sd">Each reader gets their OWN message, so nobody sees anyone else's address</span>
+<span class="sd">(Planning/access_control_and_security.md, section 8). Used by the</span>
+<span class="sd">``article_approved`` signal (:mod:`news.signals`) and by the newsletter</span>
+<span class="sd">Send button.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">smtplib</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMTPException</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.mail</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_mass_mail</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Q</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.template.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_to_string</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="readers_following_journalist">
+<a class="viewcode-back" href="../../news.emails.html#news.emails.readers_following_journalist">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">readers_following_journalist</span><span class="p">(</span><span class="n">journalist</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Active readers subscribed to a journalist, with an email address.</span>
+
+<span class="sd">    :param journalist: The journalist</span>
+<span class="sd">    :type journalist: :class:`news.models.User`</span>
+<span class="sd">    :returns: The readers to email</span>
+<span class="sd">    :rtype: QuerySet of :class:`news.models.User`</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">Role</span><span class="o">.</span><span class="n">READER</span><span class="p">,</span> <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                <span class="n">subscribed_journalists</span><span class="o">=</span><span class="n">journalist</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">""</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="readers_for_article">
+<a class="viewcode-back" href="../../news.emails.html#news.emails.readers_for_article">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">readers_for_article</span><span class="p">(</span><span class="n">article</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Active readers subscribed to an article's journalist OR its</span>
+<span class="sd">    publication.</span>
+
+<span class="sd">    A reader who follows both is listed (and emailed) only once.</span>
+
+<span class="sd">    :param article: The article</span>
+<span class="sd">    :type article: :class:`news.models.Article`</span>
+<span class="sd">    :returns: The readers to email</span>
+<span class="sd">    :rtype: QuerySet of :class:`news.models.User`</span>
+<span class="sd">    """</span>
+    <span class="n">follows</span> <span class="o">=</span> <span class="n">Q</span><span class="p">(</span><span class="n">subscribed_journalists</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="n">author</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">article</span><span class="o">.</span><span class="n">publisher_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">follows</span> <span class="o">|=</span> <span class="n">Q</span><span class="p">(</span><span class="n">subscribed_publishers</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="n">publisher</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">User</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">follows</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">Role</span><span class="o">.</span><span class="n">READER</span><span class="p">,</span>
+                                <span class="n">is_active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="send_to_readers">
+<a class="viewcode-back" href="../../news.emails.html#news.emails.send_to_readers">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">send_to_readers</span><span class="p">(</span><span class="n">readers</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span> <span class="n">template</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Send one email per reader, each addressed to that reader only.</span>
+
+<span class="sd">    :param readers: The readers to email</span>
+<span class="sd">    :type readers: QuerySet of :class:`news.models.User`</span>
+<span class="sd">    :param subject: The email's subject line</span>
+<span class="sd">    :type subject: str</span>
+<span class="sd">    :param template: Path of the plain-text email template</span>
+<span class="sd">    :type template: str</span>
+<span class="sd">    :param context: Values for the template (``reader`` and ``site_url``</span>
+<span class="sd">        are added for each message)</span>
+<span class="sd">    :type context: dict</span>
+<span class="sd">    :returns: How many emails were sent; 0 if there were no readers;</span>
+<span class="sd">        None if the email server failed (the error is logged)</span>
+<span class="sd">    :rtype: int or None</span>
+<span class="sd">    """</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">context</span><span class="p">,</span> <span class="s2">"site_url"</span><span class="p">:</span> <span class="n">settings</span><span class="o">.</span><span class="n">SITE_URL</span><span class="p">}</span>
+    <span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">subject</span><span class="p">,</span>
+         <span class="n">render_to_string</span><span class="p">(</span><span class="n">template</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="n">context</span><span class="p">,</span> <span class="s2">"reader"</span><span class="p">:</span> <span class="n">reader</span><span class="p">}),</span>
+         <span class="kc">None</span><span class="p">,</span>                      <span class="c1"># None = DEFAULT_FROM_EMAIL</span>
+         <span class="p">[</span><span class="n">reader</span><span class="o">.</span><span class="n">email</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">reader</span> <span class="ow">in</span> <span class="n">readers</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">messages</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">send_mass_mail</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">SMTPException</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Could not send '</span><span class="si">%s</span><span class="s2">' to </span><span class="si">%d</span><span class="s2"> readers"</span><span class="p">,</span> <span class="n">subject</span><span class="p">,</span>
+                         <span class="nb">len</span><span class="p">(</span><span class="n">messages</span><span class="p">))</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="send_newsletter">
+<a class="viewcode-back" href="../../news.emails.html#news.emails.send_newsletter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">send_newsletter</span><span class="p">(</span><span class="n">newsletter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Email a newsletter to the readers following its author.</span>
+
+<span class="sd">    :param newsletter: The newsletter to send</span>
+<span class="sd">    :type newsletter: :class:`news.models.Newsletter`</span>
+<span class="sd">    :returns: How many emails were sent, or None if sending failed</span>
+<span class="sd">    :rtype: int or None</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">send_to_readers</span><span class="p">(</span>
+        <span class="n">readers_following_journalist</span><span class="p">(</span><span class="n">newsletter</span><span class="o">.</span><span class="n">author</span><span class="p">),</span>
+        <span class="sa">f</span><span class="s2">"Newsletter: </span><span class="si">{</span><span class="n">newsletter</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"news/emails/newsletter.txt"</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">"newsletter"</span><span class="p">:</span> <span class="n">newsletter</span><span class="p">,</span>
+         <span class="s2">"articles"</span><span class="p">:</span> <span class="n">newsletter</span><span class="o">.</span><span class="n">articles</span><span class="o">.</span><span class="n">approved</span><span class="p">()},</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="send_approved_article">
+<a class="viewcode-back" href="../../news.emails.html#news.emails.send_approved_article">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">send_approved_article</span><span class="p">(</span><span class="n">article</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Email a newly approved article to its subscribers.</span>
+
+<span class="sd">    :param article: The approved article</span>
+<span class="sd">    :type article: :class:`news.models.Article`</span>
+<span class="sd">    :returns: How many emails were sent, or None if sending failed</span>
+<span class="sd">    :rtype: int or None</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">send_to_readers</span><span class="p">(</span>
+        <span class="n">readers_for_article</span><span class="p">(</span><span class="n">article</span><span class="p">),</span>
+        <span class="sa">f</span><span class="s2">"New on Truth Reckoning: </span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"news/emails/article_approved.txt"</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">"article"</span><span class="p">:</span> <span class="n">article</span><span class="p">},</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

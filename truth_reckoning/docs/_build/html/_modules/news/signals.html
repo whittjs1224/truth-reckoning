@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.signals &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">news</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.signals</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.signals</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The approval signal and its receivers (task step 4, Option 1).</span>
+
+<span class="sd">When an editor approves an article, Article.approve() saves the approval</span>
+<span class="sd">and, once the database transaction has committed, calls</span>
+<span class="sd">announce_approval(), which sends the custom `article_approved` signal.</span>
+<span class="sd">Two receivers listen for it:</span>
+
+<span class="sd">1. email_subscribers - emails the article to every reader who follows its</span>
+<span class="sd">   journalist or its publication (one email each).</span>
+<span class="sd">2. log_to_api - POSTs the article to the app's own REST endpoint,</span>
+<span class="sd">   /api/approved/, using the `requests` module.</span>
+
+<span class="sd">A custom signal is used instead of post_save because post_save fires on</span>
+<span class="sd">every save of every article, and would need extra code to detect the</span>
+<span class="sd">moment of approval. See Planning/diagrams/approval_sequence.pdf.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.conf</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signal</span><span class="p">,</span> <span class="n">receiver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.authtoken.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Token</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.emails</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_approved_article</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1"># Sent with: article (the Article), approved_by (the editor)</span>
+<span class="n">article_approved</span> <span class="o">=</span> <span class="n">Signal</span><span class="p">()</span>
+
+<span class="n">API_TIMEOUT_SECONDS</span> <span class="o">=</span> <span class="mi">5</span>
+
+
+<div class="viewcode-block" id="announce_approval">
+<a class="viewcode-back" href="../../news.signals.html#news.signals.announce_approval">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">announce_approval</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">editor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Send article_approved and collect what each receiver reports.</span>
+
+<span class="sd">    send_robust() means an unexpected error in one receiver is caught and</span>
+<span class="sd">    logged, and can't stop the other receiver from running.</span>
+<span class="sd">    """</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">responses</span> <span class="o">=</span> <span class="n">article_approved</span><span class="o">.</span><span class="n">send_robust</span><span class="p">(</span>
+        <span class="n">sender</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="vm">__class__</span><span class="p">,</span> <span class="n">article</span><span class="o">=</span><span class="n">article</span><span class="p">,</span> <span class="n">approved_by</span><span class="o">=</span><span class="n">editor</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">receiver_function</span><span class="p">,</span> <span class="n">response</span> <span class="ow">in</span> <span class="n">responses</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Receiver </span><span class="si">%s</span><span class="s2"> failed for article </span><span class="si">%s</span><span class="s2">: </span><span class="si">%r</span><span class="s2">"</span><span class="p">,</span>
+                         <span class="n">receiver_function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">results</span><span class="p">[</span><span class="n">receiver_function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span> <span class="o">=</span> <span class="n">response</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Article </span><span class="si">%s</span><span class="s2"> approved by </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">editor</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">results</span></div>
+
+
+
+<div class="viewcode-block" id="email_subscribers">
+<a class="viewcode-back" href="../../news.signals.html#news.signals.email_subscribers">[docs]</a>
+<span class="nd">@receiver</span><span class="p">(</span><span class="n">article_approved</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">email_subscribers</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">article</span><span class="p">,</span> <span class="n">approved_by</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Email the article to its subscribers.</span>
+
+<span class="sd">    Returns how many emails were sent, or None if the email server failed</span>
+<span class="sd">    (the error is logged in news/emails.py).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">send_approved_article</span><span class="p">(</span><span class="n">article</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="log_to_api">
+<a class="viewcode-back" href="../../news.signals.html#news.signals.log_to_api">[docs]</a>
+<span class="nd">@receiver</span><span class="p">(</span><span class="n">article_approved</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_to_api</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">article</span><span class="p">,</span> <span class="n">approved_by</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""POST the approved article to /api/approved/.</span>
+
+<span class="sd">    Authenticates with the approving editor's API token (created if they</span>
+<span class="sd">    don't have one yet). Returns True on success, False on failure; a</span>
+<span class="sd">    failure is logged and never undoes the approval.</span>
+<span class="sd">    """</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">SITE_URL</span><span class="si">}</span><span class="s2">/api/approved/"</span>
+    <span class="n">token</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">Token</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="n">approved_by</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+            <span class="n">url</span><span class="p">,</span>
+            <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"article"</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">},</span>
+            <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Token </span><span class="si">{</span><span class="n">token</span><span class="o">.</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="n">API_TIMEOUT_SECONDS</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Could not log article </span><span class="si">%s</span><span class="s2"> at </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+                     <span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

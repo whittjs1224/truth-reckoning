@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.signals module &mdash; Truth Reckoning 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="news.urls module" href="news.urls.html" />
+    <link rel="prev" title="news.serializers module" href="news.serializers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Truth Reckoning
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">news</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="news.html">news package</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="news.html#subpackages">Subpackages</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="news.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="news.account_urls.html">news.account_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.account_views.html">news.account_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.admin.html">news.admin module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_permissions.html">news.api_permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_urls.html">news.api_urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.api_views.html">news.api_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.apps.html">news.apps module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.context_processors.html">news.context_processors module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.editor_views.html">news.editor_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.emails.html">news.emails module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.forms.html">news.forms module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.journalist_views.html">news.journalist_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.models.html">news.models module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.permissions.html">news.permissions module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.publisher_views.html">news.publisher_views module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.serializers.html">news.serializers module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">news.signals module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.urls.html">news.urls module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="news.views.html">news.views module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#module-news">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Truth Reckoning</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">news</a></li>
+          <li class="breadcrumb-item"><a href="news.html">news package</a></li>
+      <li class="breadcrumb-item active">news.signals module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/news.signals.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.signals">
+<span id="news-signals-module"></span><h1>news.signals module<a class="headerlink" href="#module-news.signals" title="Link to this heading"></a></h1>
+<p>The approval signal and its receivers (task step 4, Option 1).</p>
+<p>When an editor approves an article, Article.approve() saves the approval
+and, once the database transaction has committed, calls
+announce_approval(), which sends the custom <cite>article_approved</cite> signal.
+Two receivers listen for it:</p>
+<ol class="arabic simple">
+<li><p>email_subscribers - emails the article to every reader who follows its
+journalist or its publication (one email each).</p></li>
+<li><p>log_to_api - POSTs the article to the app’s own REST endpoint,
+/api/approved/, using the <cite>requests</cite> module.</p></li>
+</ol>
+<p>A custom signal is used instead of post_save because post_save fires on
+every save of every article, and would need extra code to detect the
+moment of approval. See Planning/diagrams/approval_sequence.pdf.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.announce_approval">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">announce_approval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">editor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/signals.html#announce_approval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.announce_approval" title="Link to this definition"></a></dt>
+<dd><p>Send article_approved and collect what each receiver reports.</p>
+<p>send_robust() means an unexpected error in one receiver is caught and
+logged, and can’t stop the other receiver from running.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.email_subscribers">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">email_subscribers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">approved_by</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/signals.html#email_subscribers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.email_subscribers" title="Link to this definition"></a></dt>
+<dd><p>Email the article to its subscribers.</p>
+<p>Returns how many emails were sent, or None if the email server failed
+(the error is logged in news/emails.py).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.log_to_api">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">log_to_api</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">approved_by</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/signals.html#log_to_api"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.log_to_api" title="Link to this definition"></a></dt>
+<dd><p>POST the approved article to /api/approved/.</p>
+<p>Authenticates with the approving editor’s API token (created if they
+don’t have one yet). Returns True on success, False on failure; a
+failure is logged and never undoes the approval.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="news.serializers.html" class="btn btn-neutral float-left" title="news.serializers module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news.urls.html" class="btn btn-neutral float-right" title="news.urls module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Joshua Whitt.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

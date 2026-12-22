@@ -4,12 +4,13 @@ Editors create publications (becoming their first editor), and the
 editors of a publication change its details, choose its editors and
 journalists, and can delete it while it has no articles.
 
-Each view checks three things (Planning/access_control_and_security.md):
-1. logged in       -> @needs (login_required)
-2. the right role  -> @needs(<permission>) -> 403 (only Editors have the
-                      publisher permissions; migration 0003)
-3. scope           -> publishers_editable_by() -> 404 for a publication
-                      the editor doesn't edit
+Each view checks three things (Planning/access_control_and_security.md)::
+
+    1. logged in       -> @needs (login_required)
+    2. the right role  -> @needs(<permission>) -> 403 (only Editors have
+                          the publisher permissions; migration 0003)
+    3. scope           -> publishers_editable_by() -> 404 for a
+                          publication the editor doesn't edit
 """
 
 from django.contrib import messages
