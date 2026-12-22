@@ -45,16 +45,23 @@ subscriber and logs the approval through the app's own REST API.
 - **Password reset by email**, with links that expire after 30 minutes
 - **MariaDB** database in third normal form, a Bootstrap 5 front end, and
   **138 unit tests**
+- **Runs in Docker** with one command (the app plus its MariaDB database),
+  and **Sphinx documentation** generated from the code's docstrings
 
 ## Built with
 
 Python 3.12+ · Django 6 · Django REST Framework · MariaDB (through
-`mysqlclient`) · requests · python-dotenv · Bootstrap 5 · flake8
+`mysqlclient`) · requests · python-dotenv · Bootstrap 5 · Sphinx ·
+Docker and Docker Compose · flake8
 
 ## Project structure
 
 ```
-truth_reckoning_task/
+truth-reckoning/
+├── Dockerfile                The app's image
+├── docker-compose.yml        Runs the app plus a MariaDB database
+├── .dockerignore             Keeps secrets and local files out of the image
+├── docker/mariadb-init.sql   Database set-up used by docker-compose.yml
 ├── Planning/                 Requirements, data model, UI layout, access
 │                             control and security, API design, failure
 │                             handling, diagrams and wireframes
@@ -64,6 +71,8 @@ truth_reckoning_task/
 ├── .gitignore
 └── truth_reckoning/          Django project (contains manage.py)
     ├── .env.example          Settings to copy into .env
+    ├── docs/                 Sphinx documentation: conf.py, index.rst and
+    │                         the built HTML in _build/html/
     ├── truth_reckoning/      Settings and top-level URLs
     ├── templates/            base.html, form field, 403 / 404 / 500 pages
     └── news/                 The app
@@ -94,6 +103,62 @@ truth_reckoning_task/
 
 ## Setup
 
+There are two ways to run Truth Reckoning: with **Docker** (quickest:
+nothing to install but Docker) or in a **Python virtual environment**
+with MariaDB installed on your computer.
+
+Either way, start by getting the code:
+
+```
+git clone https://github.com/whittjs1224/truth-reckoning.git
+cd truth-reckoning
+```
+
+## Option A: Run with Docker
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(or Docker Engine with the Compose plugin). Start it, then from the
+`truth-reckoning` folder:
+
+```
+docker compose up --build
+```
+
+The first build takes a few minutes. Docker Compose then starts two
+containers:
+
+- **db**: a MariaDB 11 database, with its data kept in a Docker volume
+- **web**: the Django app, which waits for the database, builds the tables
+  (`migrate`), loads the demo data (`seed_demo`) and starts the server
+
+When the log shows `Starting development server at http://0.0.0.0:8000/`,
+open **http://localhost:8000** and log in with one of the
+[demo accounts](#with-the-demo-data). Emails, such as the ones sent when an
+editor approves an article, are printed in the log.
+
+| Command | Does |
+|---|---|
+| `docker compose up --build` | Build and start (Ctrl+C stops it) |
+| `docker compose down` | Remove the containers (the database is kept) |
+| `docker compose down -v` | Remove the containers **and** the database |
+| `docker compose exec web python manage.py test news` | Run the tests inside the running container |
+| `docker compose exec web python manage.py createsuperuser` | Create an admin account |
+
+**No secrets are needed to try it:** `docker-compose.yml` has demo values
+for the database password and the secret key. To use your own, create a
+`.env` file in the `truth-reckoning` folder (next to
+`docker-compose.yml`) with any of `DJANGO_SECRET_KEY`, `DB_PASSWORD`,
+`DB_ROOT_PASSWORD`, `DJANGO_ALLOWED_HOSTS` and
+`DJANGO_CSRF_TRUSTED_ORIGINS`. The demo set-up runs Django's development
+server with `DEBUG` on: it is for trying the app, not for a live site.
+
+**Opening it through another address** (for example a cloud shell's web
+preview): logging in needs that address in `DJANGO_CSRF_TRUSTED_ORIGINS`.
+Google Cloud Shell previews (`https://*.cloudshell.dev`) are already
+included.
+
+## Option B: Run in a virtual environment
+
 These steps are for macOS with [Homebrew](https://brew.sh). On Linux or
 Windows, install MariaDB and the MySQL client libraries the usual way for
 your system.
@@ -120,7 +185,7 @@ The last grant lets Django create its temporary test database.
 
 ### 2. Create a virtual environment and install the requirements
 
-From the `truth_reckoning_task` folder:
+From the `truth-reckoning` folder:
 
 ```
 python3 -m venv venv
@@ -172,6 +237,8 @@ admin site.
 ## Trying it out
 
 Everything below happens on the website; nothing needs the admin site.
+A full checklist for every role, including the API in Postman, is in
+[Planning/manual_testing.md](Planning/manual_testing.md).
 
 ### From scratch
 
@@ -277,11 +344,31 @@ call is replaced with a mock, so the tests need no network.
 | `test_seed.py` | The `seed_demo` command |
 
 Code style is checked with flake8 (PEP 8, settings in `.flake8`), from the
-`truth_reckoning_task` folder:
+`truth-reckoning` folder:
 
 ```
 flake8
 ```
+
+## Documentation
+
+Developer documentation, generated with [Sphinx](https://www.sphinx-doc.org/)
+from the docstrings in the `news` app, is in `truth_reckoning/docs`. Open
+**`truth_reckoning/docs/_build/html/index.html`** in a browser: it explains
+how each role uses the site and documents every module, class and
+function, with links to the source code.
+
+To rebuild it after changing docstrings (virtual environment active):
+
+```
+cd truth_reckoning/docs
+make clean
+make html
+```
+
+If a module is added, regenerate the module pages first, from the
+`truth_reckoning` folder: `sphinx-apidoc -e -f -o docs news news/migrations
+news/tests`.
 
 ## Planning
 
